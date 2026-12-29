@@ -32,7 +32,7 @@ function render(){
     <td><b>${esc(c["Autor do comentário"])}</b><br><small>${esc(c["Cargo/empresa do autor"])}</small></td>
     <td><a href="${esc(c["URL do post"])}" target="_blank" rel="noopener">${esc(c["Post (título/primeira linha)"])}</a><br><small>${fmt(c["Impressões do post"])} impressões</small></td>
     <td>${esc(c["Tema/formato"])}</td><td>${esc(c["Texto do comentário"])}</td>
-    <td><span class="badge ${c["Status"]==="Respondido"?"ok":"pend"}">${esc(c["Status"])}</span></td>
+    <td><span class="badge ${c["Status"]==="Respondido"?"ok":"pend"}">${esc(c["Status"])}</span>${status==="Pendente"&&c["Status"]==="Pendente"?`<br><button type="button" class="btn-responder" data-responder="${comentarios.indexOf(c)}">Responder</button>`:""}</td>
     <td>${esc(c["Texto da resposta"])}</td></tr>`).join("");
 }
 (async()=>{
@@ -61,3 +61,41 @@ function render(){
     render();
   }catch(e){document.body.insertAdjacentHTML("beforeend",`<p style="padding:0 32px;color:#a50e0e">Erro ao carregar os CSVs (${esc(e.message)}). Abra via GitHub Pages ou um servidor local — fetch não funciona em file://.</p>`)}
 })();
+
+// CAPA: tela inicial antes do dashboard
+document.getElementById("btn-entrar").addEventListener("click",()=>{
+  document.querySelector(".capa").classList.add("oculta");
+  document.getElementById("dashboard").hidden=false;
+  window.scrollTo(0,0);
+});
+
+// RESPONDER: abre modal com sugestão editável, copia e leva ao post
+const modal=document.getElementById("modal-responder");
+function fecharModal(){modal.hidden=true}
+document.addEventListener("click",e=>{
+  const btn=e.target.closest("[data-responder]");
+  if(!btn)return;
+  const c=comentarios[+btn.dataset.responder];
+  const primeiro=(c["Autor do comentário"]||"").split(" ")[0];
+  document.getElementById("modal-autor").textContent=
+    `${c["Autor do comentário"]} · ${c["Cargo/empresa do autor"]||""} · post: ${c["Post (título/primeira linha)"]}`;
+  document.getElementById("modal-comentario").textContent=c["Texto do comentário"];
+  document.getElementById("modal-texto").value=
+    c["Texto da resposta"]||`${primeiro}, obrigado pelo comentário! `;
+  document.getElementById("modal-abrir").href=c["URL do post"]||"#";
+  modal.hidden=false;
+  document.getElementById("modal-texto").focus();
+});
+document.getElementById("modal-cancelar").addEventListener("click",fecharModal);
+modal.addEventListener("click",e=>{if(e.target===modal)fecharModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")fecharModal()});
+async function copiarResposta(){
+  const txt=document.getElementById("modal-texto").value;
+  try{await navigator.clipboard.writeText(txt)}catch(_){
+    const ta=document.getElementById("modal-texto");ta.select();document.execCommand("copy")}
+}
+document.getElementById("modal-copiar").addEventListener("click",async e=>{
+  await copiarResposta();e.target.textContent="Copiado!";
+  setTimeout(()=>e.target.textContent="Copiar resposta",1800);
+});
+document.getElementById("modal-abrir").addEventListener("click",()=>{copiarResposta()});

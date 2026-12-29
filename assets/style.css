@@ -69,3 +69,19 @@ footer{max-width:1280px;margin:0 auto;padding:0 32px 32px}
   .panel{margin:16px}
   footer{padding:0 16px 28px}
 }
+
+/* CAPA como tela inicial: ocupa a tela toda antes do dashboard */
+.capa{min-height:100vh}
+.capa.oculta{display:none}
+.btn-primario{border:0;cursor:pointer;font-size:16px;font-family:inherit}
+.btn-responder{min-height:48px;padding:10px 20px;border:0;border-radius:24px;background:var(--azul);color:#fff;font-weight:700;font-size:14px;cursor:pointer}
+.btn-responder:hover{background:#084d94}
+.btn-secundario{min-height:48px;padding:10px 20px;border:1px solid #bbb;border-radius:24px;background:#fff;font-weight:600;font-size:14px;cursor:pointer}
+.modal-fundo{position:fixed;inset:0;background:rgba(4,25,45,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal-fundo[hidden]{display:none}
+.modal{background:#fff;border-radius:var(--raio);max-width:560px;width:100%;padding:24px;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.modal h2{margin:0 0 4px}
+.modal blockquote{margin:12px 0;padding:12px 16px;background:#f4f9fd;border-left:4px solid var(--azul);border-radius:6px;font-size:14px}
+.modal label{font-weight:600;font-size:14px}
+.modal textarea{width:100%;margin:6px 0 16px;padding:12px;border:1px solid #bbb;border-radius:10px;font:inherit;font-size:15px}
+.modal-acoes{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-bottom:12px}

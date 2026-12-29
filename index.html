@@ -17,11 +17,11 @@
     <h1>Controle LinkedIn</h1>
     <p class="capa-sub">Telemetria de comentários e respostas — o que foi comentado, o que já foi respondido e o que ainda pede atenção.</p>
     <p id="atualizado" class="capa-meta"></p>
-    <a class="btn-primario" href="#indicadores">Ver indicadores</a>
+    <button class="btn-primario" id="btn-entrar" type="button">Entrar no dashboard</button>
   </div>
 </header>
 
-<main>
+<main id="dashboard" hidden>
 <!-- INDICADORES
      Miller: 6 KPIs agrupados em 2 blocos (resultado x alcance), nunca uma fila solta.
      Von Restorff: "Pendentes" é o único card com cor de alerta — o item que exige ação se destaca.
@@ -88,6 +88,22 @@
 </section>
 </main>
 
+
+<div class="modal-fundo" id="modal-responder" hidden role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+  <div class="modal">
+    <h2 id="modal-titulo">Responder comentário</h2>
+    <p class="leitura" id="modal-autor"></p>
+    <blockquote id="modal-comentario"></blockquote>
+    <label for="modal-texto">Sua resposta</label>
+    <textarea id="modal-texto" rows="4"></textarea>
+    <div class="modal-acoes">
+      <button type="button" class="btn-secundario" id="modal-cancelar">Cancelar</button>
+      <button type="button" class="btn-secundario" id="modal-copiar">Copiar resposta</button>
+      <a class="btn-primario" id="modal-abrir" href="#" target="_blank" rel="noopener">Abrir post e responder</a>
+    </div>
+    <p class="leitura">O botão abre o post no LinkedIn em nova aba com a resposta copiada — é só colar no fio do comentário e publicar. A publicação automática continua pela monitoria do Muse, com seu login salvo.</p>
+  </div>
+</div>
 <footer class="muted">Dados em <code>data/*.csv</code> · logs em <code>logs/atualizacoes.csv</code> · consolidação diária às 04:45 (America/Sao_Paulo) via GitHub Actions</footer>
 <script src="assets/app.js"></script>
 </body>
