@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controle LinkedIn — Telemetria de comentários</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header>
+  <h1>Controle LinkedIn</h1>
+  <p>Telemetria de comentários e respostas · atualização diária às 04:45 (America/Sao_Paulo) via GitHub Actions</p>
+  <p id="atualizado" class="muted"></p>
+</header>
+
+<section class="kpis">
+  <div class="card"><span id="k-comentarios">–</span><label>Comentários</label></div>
+  <div class="card"><span id="k-respondidos">–</span><label>Respondidos</label></div>
+  <div class="card"><span id="k-pendentes">–</span><label>Pendentes</label></div>
+  <div class="card"><span id="k-taxa">–</span><label>Taxa de resposta</label></div>
+  <div class="card"><span id="k-autores">–</span><label>Comentaristas únicos</label></div>
+  <div class="card"><span id="k-impressoes">–</span><label>Impressões dos posts</label></div>
+</section>
+
+<section class="grid">
+  <div class="panel"><h2>Comentários por tema</h2><div id="chart-tema"></div></div>
+  <div class="panel"><h2>Top comentaristas</h2><div id="chart-autores"></div></div>
+  <div class="panel"><h2>Evolução diária (resumo_diario.csv)</h2><div id="chart-evolucao"></div></div>
+  <div class="panel"><h2>Últimas atualizações (logs)</h2><div id="logs"></div></div>
+</section>
+
+<section class="panel">
+  <h2>Comentários</h2>
+  <div class="filters">
+    <input id="f-busca" type="search" placeholder="Buscar autor, texto, post...">
+    <select id="f-status"><option value="">Todos os status</option><option>Respondido</option><option>Pendente</option></select>
+    <select id="f-tema"><option value="">Todos os temas</option></select>
+  </div>
+  <div class="tablewrap"><table id="tabela">
+    <thead><tr><th>Autor</th><th>Post</th><th>Tema</th><th>Comentário</th><th>Status</th><th>Resposta</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+</section>
+
+<footer class="muted">Dados em <code>data/*.csv</code> · logs em <code>logs/atualizacoes.csv</code> · código em <code>scripts/atualizar.py</code></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
