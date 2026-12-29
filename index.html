@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Controle LinkedIn — Telemetria de comentários</title>
-<meta name="description" content="Dashboard de telemetria de comentários e respostas do LinkedIn, com dados em CSV e atualização diária às 04:45.">
+<meta name="description" content="Dashboard de telemetria de comentários e respostas do LinkedIn, com dados em CSV e atualização diária às 05:55.">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -19,7 +19,6 @@
     <p id="atualizado" class="capa-meta"></p>
     <div class="capa-acoes">
       <button class="btn-primario" id="btn-entrar" type="button">Entrar no dashboard</button>
-      <button class="btn-capa-secundario" id="btn-atualizar" type="button">Atualizar</button>
     </div>
   </div>
 </header>
@@ -50,7 +49,7 @@
 <section class="grid" aria-label="Gráficos">
   <div class="panel"><h2>Comentários por tema</h2><p class="leitura">Onde a conversa acontece.</p><div id="chart-tema"></div></div>
   <div class="panel"><h2>Top comentaristas</h2><p class="leitura">Quem mais interage com você.</p><div id="chart-autores"></div></div>
-  <div class="panel"><h2>Evolução diária</h2><p class="leitura">Resumo salvo todo dia às 04:45.</p><div id="chart-evolucao"></div></div>
+  <div class="panel"><h2>Evolução diária</h2><p class="leitura">Resumo salvo todo dia às 05:55.</p><div id="chart-evolucao"></div></div>
   <div class="panel"><h2>Últimas atualizações</h2><p class="leitura">Registro de cada coleta e consolidação.</p><div id="logs"></div></div>
 </section>
 
@@ -107,7 +106,7 @@
     <p class="leitura">O botão abre o post no LinkedIn em nova aba com a resposta copiada — é só colar no fio do comentário e publicar. A publicação automática continua pela monitoria do Muse, com seu login salvo.</p>
   </div>
 </div>
-<footer class="muted">Dados em <code>data/*.csv</code> · logs em <code>logs/atualizacoes.csv</code> · consolidação diária às 04:45 (America/Sao_Paulo) via GitHub Actions</footer>
+<footer class="muted">Dados em <code>data/*.csv</code> · logs em <code>logs/atualizacoes.csv</code> · consolidação diária às 05:55 (America/Sao_Paulo) via GitHub Actions</footer>
 <script src="assets/app.js"></script>
 </body>
 </html>

@@ -111,32 +111,3 @@ document.getElementById("modal-copiar").addEventListener("click",async e=>{
 document.getElementById("modal-abrir").addEventListener("click",()=>{copiarResposta()});
 
 // ATUALIZAR (capa): recarrega os CSVs sem sair da tela
-// Equivalente ao "Run workflow": dispara o Actions via /api/atualizar,
-// aguarda concluir e recarrega os CSVs já atualizados.
-document.getElementById("btn-atualizar").addEventListener("click",async e=>{
-  const btn=e.currentTarget;btn.disabled=true;
-  const meta=document.getElementById("atualizado");
-  try{
-    btn.textContent="Disparando workflow…";
-    const r=await fetch("/api/atualizar",{method:"POST"});
-    if(!r.ok)throw new Error("api "+r.status);
-    btn.textContent="Atualizando dados…";
-    for(let i=0;i<60;i++){
-      await new Promise(s=>setTimeout(s,5000));
-      const s=await (await fetch("/api/atualizar")).json();
-      if(s.status==="completed"){
-        if(s.conclusao!=="success")throw new Error("workflow "+s.conclusao);
-        break;
-      }
-      if(i===59)throw new Error("tempo esgotado aguardando o workflow");
-    }
-    await carregar();
-    btn.textContent="Atualizado ✓";
-  }catch(err){
-    // Sem a API configurada, cai para o Run workflow manual no GitHub
-    meta.textContent="Não foi possível disparar automaticamente ("+err.message+"). Abrindo o Actions para o Run workflow manual…";
-    window.open("https://github.com/RodrigoAiosa/ControleLinkedin/actions/workflows/atualizar.yml","_blank");
-    btn.textContent="Atualizar";
-  }
-  setTimeout(()=>{btn.disabled=false;if(btn.textContent!=="Atualizar")btn.textContent="Atualizar"},2500);
-});
