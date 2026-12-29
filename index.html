@@ -4,37 +4,64 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Controle LinkedIn — Telemetria de comentários</title>
+<meta name="description" content="Dashboard de telemetria de comentários e respostas do LinkedIn, com dados em CSV e atualização diária às 04:45.">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<header>
-  <h1>Controle LinkedIn</h1>
-  <p>Telemetria de comentários e respostas · atualização diária às 04:45 (America/Sao_Paulo) via GitHub Actions</p>
-  <p id="atualizado" class="muted"></p>
+
+<!-- CAPA: hierarquia visual clara (Lei de Jakob + estética-usabilidade):
+     título grande à esquerda, imagem de apoio à direita, uma única ação primária. -->
+<header class="capa">
+  <div class="capa-texto">
+    <p class="capa-kicker">Sky Data Solution · BI &amp; Automação</p>
+    <h1>Controle LinkedIn</h1>
+    <p class="capa-sub">Telemetria de comentários e respostas — o que foi comentado, o que já foi respondido e o que ainda pede atenção.</p>
+    <p id="atualizado" class="capa-meta"></p>
+    <a class="btn-primario" href="#indicadores">Ver indicadores</a>
+  </div>
 </header>
 
-<section class="kpis">
-  <div class="card"><span id="k-comentarios">–</span><label>Comentários</label></div>
-  <div class="card"><span id="k-respondidos">–</span><label>Respondidos</label></div>
-  <div class="card"><span id="k-pendentes">–</span><label>Pendentes</label></div>
-  <div class="card"><span id="k-taxa">–</span><label>Taxa de resposta</label></div>
-  <div class="card"><span id="k-autores">–</span><label>Comentaristas únicos</label></div>
-  <div class="card"><span id="k-impressoes">–</span><label>Impressões dos posts</label></div>
+<main>
+<!-- INDICADORES
+     Miller: 6 KPIs agrupados em 2 blocos (resultado x alcance), nunca uma fila solta.
+     Von Restorff: "Pendentes" é o único card com cor de alerta — o item que exige ação se destaca.
+     Posição serial: taxa de resposta primeiro (o número que importa), impressões por último. -->
+<section id="indicadores" class="bloco" aria-label="Indicadores principais">
+  <h2 class="bloco-titulo">Resultado das respostas</h2>
+  <div class="kpis kpis-principais">
+    <div class="card card-destaque"><span id="k-taxa">–</span><label>Taxa de resposta</label><small>meta: 100%</small></div>
+    <div class="card card-alerta"><span id="k-pendentes">–</span><label>Pendentes</label><small>exigem ação</small></div>
+    <div class="card"><span id="k-respondidos">–</span><label>Respondidos</label><small>no fio do comentário</small></div>
+  </div>
+  <h2 class="bloco-titulo">Volume e alcance</h2>
+  <div class="kpis">
+    <div class="card"><span id="k-comentarios">–</span><label>Comentários</label><small>de terceiros, dez/2026</small></div>
+    <div class="card"><span id="k-autores">–</span><label>Comentaristas únicos</label><small>pessoas distintas</small></div>
+    <div class="card"><span id="k-impressoes">–</span><label>Impressões dos posts</label><small>posts com comentários</small></div>
+  </div>
 </section>
 
-<section class="grid">
-  <div class="panel"><h2>Comentários por tema</h2><div id="chart-tema"></div></div>
-  <div class="panel"><h2>Top comentaristas</h2><div id="chart-autores"></div></div>
-  <div class="panel"><h2>Evolução diária (resumo_diario.csv)</h2><div id="chart-evolucao"></div></div>
-  <div class="panel"><h2>Últimas atualizações (logs)</h2><div id="logs"></div></div>
+<!-- GRÁFICOS
+     Gestalt (proximidade/semelhança): mesmo padrão de barras, título + leitura em 1 frase.
+     Hick: no máximo 4 painéis por tela; Tesler: a complexidade fica no CSV, não na tela. -->
+<section class="grid" aria-label="Gráficos">
+  <div class="panel"><h2>Comentários por tema</h2><p class="leitura">Onde a conversa acontece.</p><div id="chart-tema"></div></div>
+  <div class="panel"><h2>Top comentaristas</h2><p class="leitura">Quem mais interage com você.</p><div id="chart-autores"></div></div>
+  <div class="panel"><h2>Evolução diária</h2><p class="leitura">Resumo salvo todo dia às 04:45.</p><div id="chart-evolucao"></div></div>
+  <div class="panel"><h2>Últimas atualizações</h2><p class="leitura">Registro de cada coleta e consolidação.</p><div id="logs"></div></div>
 </section>
 
-<section class="panel">
+<!-- TABELA
+     Fitts: alvos grandes (48px) e próximos do conteúdo que filtram.
+     Doherty: filtro instantâneo com contador de resultados — resposta em &lt;400ms percebida.
+     Hick: 3 filtros apenas, com padrões óbvios ("Todos"). -->
+<section class="panel" aria-label="Comentários detalhados">
   <h2>Comentários</h2>
+  <p class="leitura" id="contador-resultados">Carregando…</p>
   <div class="filters">
-    <input id="f-busca" type="search" placeholder="Buscar autor, texto, post...">
-    <select id="f-status"><option value="">Todos os status</option><option>Respondido</option><option>Pendente</option></select>
-    <select id="f-tema"><option value="">Todos os temas</option></select>
+    <input id="f-busca" type="search" placeholder="Buscar autor, texto, post..." aria-label="Buscar comentários">
+    <select id="f-status" aria-label="Filtrar por status"><option value="">Todos os status</option><option>Respondido</option><option>Pendente</option></select>
+    <select id="f-tema" aria-label="Filtrar por tema"><option value="">Todos os temas</option></select>
   </div>
   <div class="tablewrap"><table id="tabela">
     <thead><tr><th>Autor</th><th>Post</th><th>Tema</th><th>Comentário</th><th>Status</th><th>Resposta</th></tr></thead>
@@ -42,7 +69,26 @@
   </table></div>
 </section>
 
-<footer class="muted">Dados em <code>data/*.csv</code> · logs em <code>logs/atualizacoes.csv</code> · código em <code>scripts/atualizar.py</code></footer>
+<!-- LEIS APLICADAS: transparência do desenho (peak-end: fechar com o porquê). -->
+<section class="panel leis" aria-label="Leis de usabilidade aplicadas">
+  <h2>Leis de usabilidade aplicadas neste dashboard</h2>
+  <ul>
+    <li><strong>Lei de Miller</strong> — indicadores agrupados em blocos de 3 (resultado × alcance), dentro do limite de memória de trabalho.</li>
+    <li><strong>Efeito Von Restorff</strong> — “Pendentes” é o único card em cor de alerta: o item que exige ação é o que se destaca.</li>
+    <li><strong>Efeito de posição serial</strong> — taxa de resposta abre a leitura; impressões fecham.</li>
+    <li><strong>Lei de Hick</strong> — poucas escolhas por vez: 4 gráficos, 3 filtros, 1 ação primária na capa.</li>
+    <li><strong>Lei de Fitts</strong> — botões e filtros com alvo mínimo de 48px, perto do conteúdo que afetam.</li>
+    <li><strong>Lei de Jakob</strong> — padrões familiares: capa com título à esquerda, cards de KPI, barras horizontais rotuladas.</li>
+    <li><strong>Gestalt (proximidade e semelhança)</strong> — título, leitura e gráfico sempre juntos e no mesmo padrão visual.</li>
+    <li><strong>Limiar de Doherty</strong> — busca e filtros respondem na hora, com contador de resultados.</li>
+    <li><strong>Lei de Tesler</strong> — a complexidade mora nos CSVs e no Actions; a tela mostra só a decisão.</li>
+    <li><strong>Efeito estética-usabilidade</strong> — capa e hierarquia limpas aumentam a confiança nos números.</li>
+    <li><strong>Regra do pico-fim</strong> — a página abre com a capa e fecha explicando o próprio desenho.</li>
+  </ul>
+</section>
+</main>
+
+<footer class="muted">Dados em <code>data/*.csv</code> · logs em <code>logs/atualizacoes.csv</code> · consolidação diária às 04:45 (America/Sao_Paulo) via GitHub Actions</footer>
 <script src="assets/app.js"></script>
 </body>
 </html>

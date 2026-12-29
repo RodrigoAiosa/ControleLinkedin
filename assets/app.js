@@ -25,6 +25,9 @@ function render(){
   const rows=comentarios.filter(c=>
     (!status||c["Status"]===status)&&(!tema||c["Tema/formato"]===tema)&&
     (!busca||JSON.stringify(c).toLowerCase().includes(busca)));
+  // Doherty: feedback imediato do filtro
+  document.getElementById("contador-resultados").textContent=
+    rows.length===comentarios.length?`${fmt(rows.length)} comentários`:`${fmt(rows.length)} de ${fmt(comentarios.length)} comentários`;
   document.querySelector("#tabela tbody").innerHTML=rows.map(c=>`<tr>
     <td><b>${esc(c["Autor do comentário"])}</b><br><small>${esc(c["Cargo/empresa do autor"])}</small></td>
     <td><a href="${esc(c["URL do post"])}" target="_blank" rel="noopener">${esc(c["Post (título/primeira linha)"])}</a><br><small>${fmt(c["Impressões do post"])} impressões</small></td>
