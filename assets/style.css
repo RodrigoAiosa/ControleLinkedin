@@ -89,3 +89,6 @@ footer{max-width:1280px;margin:0 auto;padding:0 32px 32px}
 .btn-capa-secundario{display:inline-flex;align-items:center;min-height:48px;padding:12px 26px;background:transparent;color:#fff;font-weight:700;font-size:16px;border:2px solid #9fd0ff;border-radius:24px;cursor:pointer;font-family:inherit}
 .btn-capa-secundario:hover{background:rgba(159,208,255,.18)}
 .btn-capa-secundario:disabled{opacity:.6;cursor:wait}
+.btn-home{position:fixed;top:16px;right:16px;z-index:40;min-height:48px;padding:10px 22px;border:0;border-radius:24px;background:var(--azul);color:#fff;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);font-family:inherit}
+.btn-home:hover{background:#084d94}
+.btn-home[hidden]{display:none}

@@ -76,6 +76,7 @@ carregar();
 document.getElementById("btn-entrar").addEventListener("click",()=>{
   document.querySelector(".capa").classList.add("oculta");
   document.getElementById("dashboard").hidden=false;
+  document.getElementById("btn-home").hidden=false;
   window.scrollTo(0,0);
 });
 
@@ -111,3 +112,11 @@ document.getElementById("modal-copiar").addEventListener("click",async e=>{
 document.getElementById("modal-abrir").addEventListener("click",()=>{copiarResposta()});
 
 // ATUALIZAR (capa): recarrega os CSVs sem sair da tela
+
+// HOME: volta para a capa
+document.getElementById("btn-home").addEventListener("click",()=>{
+  document.getElementById("dashboard").hidden=true;
+  document.getElementById("btn-home").hidden=true;
+  document.querySelector(".capa").classList.remove("oculta");
+  window.scrollTo(0,0);
+});
