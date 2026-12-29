@@ -85,3 +85,7 @@ footer{max-width:1280px;margin:0 auto;padding:0 32px 32px}
 .modal label{font-weight:600;font-size:14px}
 .modal textarea{width:100%;margin:6px 0 16px;padding:12px;border:1px solid #bbb;border-radius:10px;font:inherit;font-size:15px}
 .modal-acoes{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-bottom:12px}
+.capa-acoes{display:flex;gap:12px;flex-wrap:wrap}
+.btn-capa-secundario{display:inline-flex;align-items:center;min-height:48px;padding:12px 26px;background:transparent;color:#fff;font-weight:700;font-size:16px;border:2px solid #9fd0ff;border-radius:24px;cursor:pointer;font-family:inherit}
+.btn-capa-secundario:hover{background:rgba(159,208,255,.18)}
+.btn-capa-secundario:disabled{opacity:.6;cursor:wait}

@@ -21,7 +21,7 @@ const fmtDataHora=v=>{
 };
 const fmt=n=>Number(n||0).toLocaleString("pt-BR");
 const esc=s=>(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-async function load(p){const r=await fetch(p);if(!r.ok)throw new Error(p);return parseCSV(await r.text())}
+async function load(p){const r=await fetch(p+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error(p);return parseCSV(await r.text())}
 function bars(el,entries){
   const max=Math.max(...entries.map(e=>e[1]),1);
   el.innerHTML=entries.map(([k,v])=>`<div class="bar-row"><span>${esc(k)}</span><b>${fmt(v)}</b><div class="bar"><i style="width:${100*v/max}%"></i></div></div>`).join("");
@@ -44,7 +44,7 @@ function render(){
     <td><span class="badge ${c["Status"]==="Respondido"?"ok":"pend"}">${esc(c["Status"])}</span>${status==="Pendente"&&c["Status"]==="Pendente"?`<br><button type="button" class="btn-responder" data-responder="${comentarios.indexOf(c)}">Responder</button>`:""}</td>
     <td>${esc(c["Texto da resposta"])}</td></tr>`).join("");
 }
-(async()=>{
+async function carregar(){
   try{
     const [com,posts,resumo,logs]=await Promise.all([
       load("data/comentarios.csv"),load("data/posts.csv"),
@@ -64,12 +64,13 @@ function render(){
     document.getElementById("logs").innerHTML=logs.slice(-6).reverse()
       .map(l=>`<div class="bar-row"><span>${esc(fmtDataHora(l.data_hora))}</span><b>${esc(l.status)}</b><small>${esc(l.detalhe)}</small></div>`).join("")||"<p class='muted'>Sem logs ainda.</p>";
     if(logs.length)document.getElementById("atualizado").textContent="Última atualização: "+fmtDataHora(logs[logs.length-1].data_hora)+" (horário de Brasília)";
-    const sel=document.getElementById("f-tema");
+    const sel=document.getElementById("f-tema");sel.length=1;
     [...new Set(com.map(c=>c["Tema/formato"]))].sort().forEach(t=>sel.add(new Option(t,t)));
     ["f-busca","f-status","f-tema"].forEach(id=>document.getElementById(id).addEventListener("input",render));
     render();
   }catch(e){document.body.insertAdjacentHTML("beforeend",`<p style="padding:0 32px;color:#a50e0e">Erro ao carregar os CSVs (${esc(e.message)}). Abra via GitHub Pages ou um servidor local — fetch não funciona em file://.</p>`)}
-})();
+}
+carregar();
 
 // CAPA: tela inicial antes do dashboard
 document.getElementById("btn-entrar").addEventListener("click",()=>{
@@ -108,3 +109,10 @@ document.getElementById("modal-copiar").addEventListener("click",async e=>{
   setTimeout(()=>e.target.textContent="Copiar resposta",1800);
 });
 document.getElementById("modal-abrir").addEventListener("click",()=>{copiarResposta()});
+
+// ATUALIZAR (capa): recarrega os CSVs sem sair da tela
+document.getElementById("btn-atualizar").addEventListener("click",async e=>{
+  const btn=e.currentTarget;btn.disabled=true;btn.textContent="Atualizando…";
+  await carregar();
+  btn.disabled=false;btn.textContent="Atualizar";
+});
