@@ -10,6 +10,15 @@ function parseCSV(text){
   const head=rows.shift();
   return rows.filter(r=>r.length>1).map(r=>Object.fromEntries(head.map((h,i)=>[h,r[i]||""])));
 }
+
+// Data no formato dd/mm/aaaa hh:mm:ss, fuso de Brasília
+const fmtDataHora=v=>{
+  const d=new Date(v);if(isNaN(d))return v||"";
+  return new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",
+    day:"2-digit",month:"2-digit",year:"numeric",
+    hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false})
+    .format(d).replace(",","");
+};
 const fmt=n=>Number(n||0).toLocaleString("pt-BR");
 const esc=s=>(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 async function load(p){const r=await fetch(p);if(!r.ok)throw new Error(p);return parseCSV(await r.text())}
@@ -53,8 +62,8 @@ function render(){
     bars(document.getElementById("chart-autores"),countBy("Autor do comentário").slice(0,8));
     bars(document.getElementById("chart-evolucao"),resumo.map(r=>[r.data,+r.comentarios]));
     document.getElementById("logs").innerHTML=logs.slice(-6).reverse()
-      .map(l=>`<div class="bar-row"><span>${esc(l.data_hora)}</span><b>${esc(l.status)}</b><small>${esc(l.detalhe)}</small></div>`).join("")||"<p class='muted'>Sem logs ainda.</p>";
-    if(logs.length)document.getElementById("atualizado").textContent="Última atualização: "+logs[logs.length-1].data_hora;
+      .map(l=>`<div class="bar-row"><span>${esc(fmtDataHora(l.data_hora))}</span><b>${esc(l.status)}</b><small>${esc(l.detalhe)}</small></div>`).join("")||"<p class='muted'>Sem logs ainda.</p>";
+    if(logs.length)document.getElementById("atualizado").textContent="Última atualização: "+fmtDataHora(logs[logs.length-1].data_hora)+" (horário de Brasília)";
     const sel=document.getElementById("f-tema");
     [...new Set(com.map(c=>c["Tema/formato"]))].sort().forEach(t=>sel.add(new Option(t,t)));
     ["f-busca","f-status","f-tema"].forEach(id=>document.getElementById(id).addEventListener("input",render));
