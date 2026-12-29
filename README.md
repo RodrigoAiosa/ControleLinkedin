@@ -24,3 +24,11 @@ Para adicionar manualmente: acrescente uma linha em `data/comentarios.csv` mante
 python scripts/atualizar.py
 python -m http.server 8000   # dashboard em http://localhost:8000
 ```
+
+## Botão Atualizar (capa)
+Equivalente ao **Run workflow** do Actions: chama `POST /api/atualizar` (função serverless na Vercel), que dispara o workflow `atualizar.yml` via API do GitHub, aguarda concluir e recarrega os CSVs.
+
+Configuração única na Vercel (Project Settings → Environment Variables):
+- `GITHUB_TOKEN`: token fine-grained do GitHub com acesso só ao repositório ControleLinkedin e permissão **Actions: Read and write**. O token fica só no servidor, nunca no navegador nem no repositório.
+
+Sem essa variável, o botão abre a página do workflow no GitHub para o Run workflow manual.
