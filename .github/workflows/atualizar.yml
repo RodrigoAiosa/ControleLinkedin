@@ -1,8 +1,8 @@
-name: Atualizar dados (diário 04:45)
+name: Atualizar dados (diário 05:55)
 
 on:
   schedule:
-    - cron: "45 7 * * *"
+    - cron: "55 8 * * *"
   workflow_dispatch:
 
 permissions:
