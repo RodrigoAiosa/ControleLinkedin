@@ -64,6 +64,24 @@ async function carregar(){
     bars(document.getElementById("chart-tema"),countBy("Tema/formato"));
     bars(document.getElementById("chart-autores"),countBy("Autor do comentário").slice(0,8));
     bars(document.getElementById("chart-evolucao"),resumo.map(r=>[r.data,+r.comentarios]));
+    // Tempo de resposta exato + SLA de 10 minutos
+    const parseDH=s=>{const m=(s||"").match(/(\d{2})\/(\d{2})\/(\d{4}) (\d{2}):(\d{2}):(\d{2})/);return m?new Date(+m[3],+m[2]-1,+m[1],+m[4],+m[5],+m[6]):null};
+    const tempos=com.map(c=>{const a=parseDH(c["Data/hora do comentário (exata)"]),b=parseDH(c["Data/hora da resposta (exata)"]);return a&&b?(b-a)/60000:null}).filter(v=>v!=null).sort((x,y)=>x-y);
+    if(tempos.length){
+      const med=tempos[Math.floor(tempos.length/2)];
+      const pct=lim=>Math.round(100*tempos.filter(v=>v<=lim).length/tempos.length);
+      const fmtT=m=>m<60?Math.round(m)+" min":m<1440?(m/60).toFixed(1).replace(".",",")+" h":(m/1440).toFixed(1).replace(".",",")+" d";
+      document.getElementById("tempo-resumo").textContent=
+        `Mediana ${fmtT(med)} · ${pct(10)}% em até 10 min (meta) · ${pct(60)}% em até 1 h`;
+      bars(document.getElementById("chart-tempo"),[
+        ["Até 10 min",tempos.filter(v=>v<=10).length],
+        ["10 min a 1 h",tempos.filter(v=>v>10&&v<=60).length],
+        ["1 h a 24 h",tempos.filter(v=>v>60&&v<=1440).length],
+        ["Mais de 24 h",tempos.filter(v=>v>1440).length]]);
+    }
+    const porDia=Object.entries(com.reduce((a,c)=>{const d=(c["Data/hora do comentário (exata)"]||"").slice(0,10);if(d)a[d]=(a[d]||0)+1;return a},{}))
+      .sort((a,b)=>a[0].slice(6).localeCompare(b[0].slice(6))||a[0].slice(3,5).localeCompare(b[0].slice(3,5))||a[0].slice(0,2).localeCompare(b[0].slice(0,2)));
+    bars(document.getElementById("chart-dia"),porDia.slice(-14));
     document.getElementById("logs").innerHTML=logs.slice(-6).reverse()
       .map(l=>`<div class="bar-row"><span>${esc(fmtDataHora(l.data_hora))}</span><b>${esc(l.status)}</b><small>${esc(l.detalhe)}</small></div>`).join("")||"<p class='muted'>Sem logs ainda.</p>";
     if(logs.length)document.getElementById("atualizado").textContent="Última atualização: "+fmtDataHora(logs[logs.length-1].data_hora)+" (horário de Brasília)";
