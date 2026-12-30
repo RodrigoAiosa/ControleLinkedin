@@ -82,6 +82,17 @@ async function carregar(){
     const porDia=Object.entries(com.reduce((a,c)=>{const d=(c["Data/hora do comentário (exata)"]||"").slice(0,10);if(d)a[d]=(a[d]||0)+1;return a},{}))
       .sort((a,b)=>a[0].slice(6).localeCompare(b[0].slice(6))||a[0].slice(3,5).localeCompare(b[0].slice(3,5))||a[0].slice(0,2).localeCompare(b[0].slice(0,2)));
     bars(document.getElementById("chart-dia"),porDia.slice(-14));
+    // Horário de chegada dos comentários (faixas de 3h)
+    const faixas=["00–03h","03–06h","06–09h","09–12h","12–15h","15–18h","18–21h","21–24h"];
+    const porHora=faixas.map((f,i)=>[f,com.filter(c=>{const h=+(c["Data/hora do comentário (exata)"]||"").slice(11,13);return h>=i*3&&h<i*3+3}).length]);
+    bars(document.getElementById("chart-hora"),porHora);
+    // Alcance médio por tema (posts únicos com comentários)
+    const vistos=new Set(),alc={};
+    com.forEach(c=>{const k=c["URL do post"];if(vistos.has(k))return;vistos.add(k);
+      const t=c["Tema/formato"];alc[t]=alc[t]||[];alc[t].push(+c["Impressões do post"]||0)});
+    bars(document.getElementById("chart-alcance"),
+      Object.entries(alc).map(([t,v])=>[t,Math.round(v.reduce((s,x)=>s+x,0)/v.length)]).sort((a,b)=>b[1]-a[1]));
+    bars(document.getElementById("chart-quem"),countBy("Quem respondeu"));
     document.getElementById("logs").innerHTML=logs.slice(-6).reverse()
       .map(l=>`<div class="bar-row"><span>${esc(fmtDataHora(l.data_hora))}</span><b>${esc(l.status)}</b><small>${esc(l.detalhe)}</small></div>`).join("")||"<p class='muted'>Sem logs ainda.</p>";
     if(logs.length)document.getElementById("atualizado").textContent="Última atualização: "+fmtDataHora(logs[logs.length-1].data_hora)+" (horário de Brasília)";
