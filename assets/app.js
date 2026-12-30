@@ -294,3 +294,10 @@ document.addEventListener("click",e=>{
     render();
   }
 });
+
+// Celular: filtros começam recolhidos para o conteúdo aparecer primeiro
+if(window.innerWidth<=720){
+  document.querySelector(".app").classList.add("collapsed");
+  btnMenu.setAttribute("aria-expanded","false");
+  btnMenu.setAttribute("aria-label","Expandir menu de filtros");
+}

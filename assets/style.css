@@ -177,3 +177,54 @@ img{max-width:100%}
 .chip button{width:24px;height:24px;border-radius:50%;border:0;background:#0b5ed7;color:#fff;font-size:15px;line-height:1;cursor:pointer}
 .chip-vazio{background:#f1f3f5;color:#666;border-color:#e6e6e8;padding-right:14px}
 .chip-limpar-todos{min-height:36px;border-radius:999px;border:1px solid #e6e6e8;background:#fff;color:#a50e0e;font-weight:600;padding:0 14px;cursor:pointer}
+
+/* ===== Versão móvel (celular) ===== */
+@media(max-width:720px){
+  /* Capa legível sobre a imagem */
+  .capa{min-height:100svh;align-items:flex-end;background-position:70% center}
+  .capa-texto{margin:16px;padding:24px 20px;background:rgba(4,25,45,.72);border-radius:16px;backdrop-filter:blur(6px);max-width:none;width:calc(100% - 32px)}
+  .capa h1{font-size:38px}
+  .capa-sub{font-size:16px}
+  .capa-meta{font-size:13px;margin-bottom:6px}
+  .capa-acoes{margin-top:16px}
+  .btn-primario{width:100%;justify-content:center;min-height:54px;font-size:17px}
+  /* Home na zona do polegar */
+  .btn-home{top:auto;bottom:16px;right:16px;min-height:52px;padding:12px 24px}
+  /* Filtros recolhidos por padrão no celular */
+  .app{flex-direction:column}
+  .app.collapsed .sb{display:none}
+  .sb{width:auto;flex:none;height:auto;position:static;padding:16px}
+  .sb input,.sb select{min-height:50px;font-size:16px}
+  .topbar{padding:12px 16px;gap:10px}
+  .tb-titulo{font-size:18px}
+  .tb-sub{font-size:12px}
+  .tgl{min-height:48px}
+  /* Indicadores em 2 colunas */
+  .bloco{padding:16px 12px 0}
+  .filtros-ativos{padding:0 0 4px}
+  .kpis,.kpis-principais{grid-template-columns:1fr 1fr;gap:10px}
+  .card{padding:14px}
+  .card span{font-size:26px}
+  .card label{font-size:13px}
+  /* Gráficos em coluna única */
+  .grid{grid-template-columns:1fr;padding:16px 12px 4px;gap:12px}
+  .panel{margin:12px;padding:16px}
+  .grid .panel{margin:0}
+  .panel h2{font-size:16px}
+  /* Tabela vira lista de cartões */
+  .tablewrap{overflow:visible}
+  #tabela thead{display:none}
+  #tabela,#tabela tbody,#tabela tr,#tabela td{display:block;width:100%}
+  #tabela tr{border:1px solid #e6e6e8;border-radius:12px;padding:12px 14px;margin:0 0 12px;background:#fff}
+  #tabela td{border:0;padding:3px 0;font-size:14px}
+  #tabela td:nth-child(3),#tabela td:nth-child(4),#tabela td:nth-child(7),#tabela td:nth-child(9){display:none}
+  #tabela td:nth-child(2){font-size:16px}
+  #tabela td:nth-child(5){margin:6px 0}
+  .btn-responder{width:100%;min-height:50px;margin-top:8px}
+  /* Drawer e modal em tela cheia */
+  .drawer{width:100vw;padding:16px}
+  .det-linha{grid-template-columns:110px 1fr}
+  .modal{padding:18px;max-height:92svh;overflow-y:auto}
+  .modal-acoes{flex-direction:column}
+  .modal-acoes>*{width:100%;justify-content:center;text-align:center}
+}
