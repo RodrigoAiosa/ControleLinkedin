@@ -31,13 +31,15 @@ function render(){
   const busca=document.getElementById("f-busca").value.toLowerCase();
   const status=document.getElementById("f-status").value;
   const tema=document.getElementById("f-tema").value;
+  const mes=document.getElementById("f-mes").value;
   const rows=comentarios.filter(c=>
     (!status||c["Status"]===status)&&(!tema||c["Tema/formato"]===tema)&&
+    (!mes||(c["Data/hora do comentário (exata)"]||"").slice(3,10)===mes)&&
     (!busca||JSON.stringify(c).toLowerCase().includes(busca)));
   // Doherty: feedback imediato do filtro
   document.getElementById("contador-resultados").textContent=
     rows.length===comentarios.length?`${fmt(rows.length)} comentários`:`${fmt(rows.length)} de ${fmt(comentarios.length)} comentários`;
-  document.querySelector("#tabela tbody").innerHTML=rows.map(c=>`<tr>
+  document.querySelector("#tabela tbody").innerHTML=rows.map(c=>`<tr data-detalhe="${comentarios.indexOf(c)}" tabindex="0" title="Clique para ver os detalhes">
     <td style="white-space:nowrap"><b>${esc((c["Data/hora do comentário (exata)"]||c["Data do post (aprox.)"]||"").slice(0,10))}</b><br><small>${esc((c["Data/hora do comentário (exata)"]||"").slice(11))}</small></td>
     <td><b>${esc(c["Autor do comentário"])}</b><br><small>${esc(c["Cargo/empresa do autor"])}</small></td>
     <td><a href="${esc(c["URL do post"])}" target="_blank" rel="noopener">${esc(c["Post (título/primeira linha)"])}</a><br><small>${fmt(c["Impressões do post"])} impressões</small></td>
@@ -71,9 +73,11 @@ async function carregar(){
     const tempos=com.map(c=>{const a=parseDH(c["Data/hora do comentário (exata)"]),b=parseDH(c["Data/hora da resposta (exata)"]);return a&&b?(b-a)/60000:null}).filter(v=>v!=null).sort((x,y)=>x-y);
     if(tempos.length){
       const med=tempos[Math.floor(tempos.length/2)];
+      const media=tempos.reduce((s,v)=>s+v,0)/tempos.length;
       const pct=lim=>Math.round(100*tempos.filter(v=>v<=lim).length/tempos.length);
       const fmtT=m=>m<60?Math.round(m)+" min":m<1440?(m/60).toFixed(1).replace(".",",")+" h":(m/1440).toFixed(1).replace(".",",")+" d";
-      const media=tempos.reduce((s,v)=>s+v,0)/tempos.length;
+      document.getElementById("k-tempo-medio").textContent=fmtT(media);
+      document.getElementById("k-tempo-mediana").textContent="mediana: "+fmtT(med);
       document.getElementById("tempo-resumo").textContent=
         `Média ${fmtT(media)} · mediana ${fmtT(med)} · ${pct(10)}% em até 10 min (meta) · ${pct(60)}% em até 1 h`;
       bars(document.getElementById("chart-tempo"),[
@@ -117,7 +121,7 @@ async function carregar(){
     if(logs.length)document.getElementById("atualizado").textContent="Última atualização: "+fmtDataHora(logs[logs.length-1].data_hora)+" (horário de Brasília)";
     const sel=document.getElementById("f-tema");sel.length=1;
     [...new Set(com.map(c=>c["Tema/formato"]))].sort().forEach(t=>sel.add(new Option(t,t)));
-    ["f-busca","f-status","f-tema"].forEach(id=>document.getElementById(id).addEventListener("input",render));
+    ["f-busca","f-status","f-tema","f-mes"].forEach(id=>document.getElementById(id).addEventListener("input",render));
     render();
   }catch(e){document.body.insertAdjacentHTML("beforeend",`<p style="padding:0 32px;color:#a50e0e">Erro ao carregar os CSVs (${esc(e.message)}). Abra via GitHub Pages ou um servidor local — fetch não funciona em file://.</p>`)}
 }
@@ -171,3 +175,39 @@ document.getElementById("btn-home").addEventListener("click",()=>{
   document.querySelector(".capa").classList.remove("oculta");
   window.scrollTo(0,0);
 });
+
+// DETALHES DA LINHA: drawer lateral com todos os campos (Tesler: complexidade fora da tela principal)
+const drawer=document.getElementById("drawer"),drawerFundo=document.getElementById("drawer-fundo");
+function fecharDrawer(){drawer.hidden=true;drawerFundo.hidden=true}
+function abrirDetalhe(c){
+  const linha=(k,v)=>v?`<div class="det-linha"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`:"";
+  document.getElementById("drawer-corpo").innerHTML=`
+   <div class="det-grupo"><h3>Comentário</h3>
+     ${linha("Autor",c["Autor do comentário"])}${linha("Cargo/empresa",c["Cargo/empresa do autor"])}
+     ${linha("Data/hora",c["Data/hora do comentário (exata)"])}${linha("Status",c["Status"])}
+     <p class="det-texto">${esc(c["Texto do comentário"])}</p></div>
+   <div class="det-grupo"><h3>Resposta</h3>
+     ${linha("Data/hora",c["Data/hora da resposta (exata)"])}${linha("Tempo de resposta",c["Tempo de resposta"])}
+     ${linha("Quem respondeu",c["Quem respondeu"])}
+     ${c["Texto da resposta"]?`<p class="det-texto">${esc(c["Texto da resposta"])}</p>`:"<p class='leitura'>Ainda sem resposta.</p>"}</div>
+   <div class="det-grupo"><h3>Post</h3>
+     ${linha("Título",c["Post (título/primeira linha)"])}${linha("Tema",c["Tema/formato"])}
+     ${linha("Impressões",fmt(c["Impressões do post"]))}${linha("Reações",fmt(c["Reações do post"]))}
+     ${c["URL do post"]?`<p><a href="${esc(c["URL do post"])}" target="_blank" rel="noopener">Abrir post no LinkedIn</a></p>`:""}</div>
+   <div class="det-grupo"><h3>Registro</h3>
+     ${linha("Mês",c["Mês referência"])}${linha("Tipo",c["Tipo"])}${linha("Sensível",c["Sensível?"])}
+     ${linha("Observações",c["Observações"])}${linha("Fonte",c["Fonte/coleta"])}</div>`;
+  drawer.hidden=false;drawerFundo.hidden=false;
+  document.getElementById("drawer-fechar").focus();
+}
+document.addEventListener("click",e=>{
+  const tr=e.target.closest("[data-detalhe]");
+  if(tr&&!e.target.closest("a,button"))abrirDetalhe(comentarios[+tr.dataset.detalhe]);
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape")fecharDrawer();
+  const tr=e.target.closest&&e.target.closest("[data-detalhe]");
+  if(tr&&(e.key==="Enter"||e.key===" ")){e.preventDefault();abrirDetalhe(comentarios[+tr.dataset.detalhe])}
+});
+document.getElementById("drawer-fechar").addEventListener("click",fecharDrawer);
+drawerFundo.addEventListener("click",fecharDrawer);
