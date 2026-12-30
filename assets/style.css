@@ -131,3 +131,8 @@ footer{max-width:1280px;margin:0 auto;padding:0 32px 32px}
 .topbar{display:flex;align-items:center;gap:14px}
 .tgl{min-height:44px;border-radius:9px;border:1px solid #e6e6e8;background:#fff;color:#082c6a;cursor:pointer;padding:0 14px;font-weight:600;font-size:13px;flex:0 0 auto}
 .tgl:hover{border-color:#0b3d91}
+.bar-row{position:relative}
+.bar-row[data-tip]:hover:after,.bar-row[data-tip]:focus:after{
+  content:attr(data-tip);white-space:pre-line;position:absolute;left:0;bottom:calc(100% + 6px);z-index:30;
+  background:#101828;color:#fff;font-size:12.5px;line-height:1.5;padding:9px 12px;border-radius:9px;
+  box-shadow:0 8px 24px #0004;pointer-events:none;max-width:280px}

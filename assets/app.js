@@ -24,7 +24,7 @@ const esc=s=>(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"
 async function load(p){const r=await fetch(p+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error(p);return parseCSV(await r.text())}
 function bars(el,entries){
   const max=Math.max(...entries.map(e=>e[1]),1);
-  el.innerHTML=entries.map(([k,v])=>`<div class="bar-row"><span>${esc(k)}</span><b>${fmt(v)}</b><div class="bar"><i style="width:${100*v/max}%"></i></div></div>`).join("");
+  el.innerHTML=entries.map(([k,v,tip])=>`<div class="bar-row" data-tip="${esc(tip||(k+": "+fmt(v)))}" tabindex="0"><span>${esc(k)}</span><b>${fmt(v)}</b><div class="bar"><i style="width:${100*v/max}%"></i></div></div>`).join("");
 }
 let comentarios=[];
 function render(){
@@ -32,9 +32,11 @@ function render(){
   const status=document.getElementById("f-status").value;
   const tema=document.getElementById("f-tema").value;
   const mes=document.getElementById("f-mes").value;
+  const ano=document.getElementById("f-ano").value;
   const rows=comentarios.filter(c=>
     (!status||c["Status"]===status)&&(!tema||c["Tema/formato"]===tema)&&
-    (!mes||(c["Data/hora do comentário (exata)"]||"").slice(3,10)===mes)&&
+    (!mes||(c["Data/hora do comentário (exata)"]||"").slice(3,5)===mes)&&
+    (!ano||(c["Data/hora do comentário (exata)"]||"").slice(6,10)===ano)&&
     (!busca||JSON.stringify(c).toLowerCase().includes(busca)));
   // Doherty: feedback imediato do filtro
   document.getElementById("contador-resultados").textContent=
@@ -62,12 +64,17 @@ async function carregar(){
     document.getElementById("k-taxa").textContent=(com.length?Math.round(100*resp/com.length):0)+"%";
     document.getElementById("k-autores").textContent=fmt(new Set(com.map(c=>c["Autor do comentário"])).size);
     document.getElementById("k-impressoes").textContent=fmt(posts.reduce((s,p)=>s+(+p["Impressões"]||0),0));
+    const NOMES=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
+    const mesesAno=NOMES.map((_,i)=>String(i+1).padStart(2,"0")+"/2026");
+    const rotulo=m=>NOMES[+m.slice(0,2)-1]+"/2026";
     const countBy=key=>Object.entries(com.reduce((a,c)=>(a[c[key]]=(a[c[key]]||0)+1,a),{})).sort((a,b)=>b[1]-a[1]);
     bars(document.getElementById("chart-tema"),countBy("Tema/formato"));
     bars(document.getElementById("chart-autores"),countBy("Autor do comentário").slice(0,8));
-    bars(document.getElementById("chart-evolucao"),["08/2026","09/2026","10/2026","11/2026","12/2026"].map(m=>{
+    bars(document.getElementById("chart-evolucao"),mesesAno.map(m=>{
       const cs=com.filter(c=>(c["Data/hora do comentário (exata)"]||"").slice(3,10)===m);
-      return [m+" (%)",cs.length?Math.round(100*cs.filter(c=>c["Status"]==="Respondido").length/cs.length):0]}));
+      const resp=cs.filter(c=>c["Status"]==="Respondido").length;
+      const pct=cs.length?Math.round(100*resp/cs.length):0;
+      return [rotulo(m),pct,`${rotulo(m)}\nTaxa de resposta: ${pct}%\nRespondidos: ${resp} de ${cs.length}\nPendentes: ${cs.length-resp}`]}));
     // Tempo de resposta exato + SLA de 10 minutos
     const parseDH=s=>{const m=(s||"").match(/(\d{2})\/(\d{2})\/(\d{4}) (\d{2}):(\d{2}):(\d{2})/);return m?new Date(+m[3],+m[2]-1,+m[1],+m[4],+m[5],+m[6]):null};
     const tempos=com.map(c=>{const a=parseDH(c["Data/hora do comentário (exata)"]),b=parseDH(c["Data/hora da resposta (exata)"]);return a&&b?(b-a)/60000:null}).filter(v=>v!=null).sort((x,y)=>x-y);
@@ -101,27 +108,32 @@ async function carregar(){
       Object.entries(alc).map(([t,v])=>[t,Math.round(v.reduce((s,x)=>s+x,0)/v.length)]).sort((a,b)=>b[1]-a[1]));
     bars(document.getElementById("chart-quem"),countBy("Quem respondeu"));
     // Série mensal jul–dez/2026
-    const meses=["07/2026","08/2026","09/2026","10/2026","11/2026","12/2026"];
+    const meses=mesesAno;
     const mesDe=c=>(c["Data/hora do comentário (exata)"]||"").slice(3,10);
-    bars(document.getElementById("chart-mes"),meses.map(m=>[m,com.filter(c=>mesDe(c)===m).length]));
+    bars(document.getElementById("chart-mes"),meses.map(m=>{const cs=com.filter(c=>mesDe(c)===m);
+      const resp=cs.filter(c=>c["Status"]==="Respondido").length;
+      return [rotulo(m),cs.length,`${rotulo(m)}\nComentários: ${cs.length}\nRespondidos: ${resp}\nPendentes: ${cs.length-resp}\nComentaristas: ${new Set(cs.map(c=>c["Autor do comentário"])).size}`]}));
     const temposMes=m=>com.filter(c=>mesDe(c)===m).map(c=>{
       const a=parseDH(c["Data/hora do comentário (exata)"]),b=parseDH(c["Data/hora da resposta (exata)"]);
       return a&&b?(b-a)/60000:null}).filter(v=>v!=null).sort((x,y)=>x-y);
     const fmtH=m=>Math.round(m/60*10)/10;
     bars(document.getElementById("chart-tempo-mes"),meses.map(m=>{const t=temposMes(m);
-      return [m+" (h)",t.length?fmtH(t.reduce((s,v)=>s+v,0)/t.length):0]}));
+      const media=t.length?t.reduce((s,v)=>s+v,0)/t.length:0,med=t.length?t[Math.floor(t.length/2)]:0;
+      const f=v=>v<60?Math.round(v)+" min":(v/60).toFixed(1).replace(".",",")+" h";
+      return [rotulo(m),t.length?fmtH(media):0,`${rotulo(m)}\nTempo médio: ${t.length?f(media):"sem dados"}\nMediana: ${t.length?f(med):"sem dados"}\nRespostas: ${t.length}`]}));
     const det=meses.map(m=>{const t=temposMes(m);if(!t.length)return null;
       const med=t[Math.floor(t.length/2)];
       return `${m}: média ${(t.reduce((s,v)=>s+v,0)/t.length/60).toFixed(1).replace(".",",")} h, mediana ${med<60?Math.round(med)+" min":(med/60).toFixed(1).replace(".",",")+" h"}`}).filter(Boolean);
     if(det.length)document.getElementById("tempo-mes-resumo").textContent=det.join(" · ");
     bars(document.getElementById("chart-sla-mes"),meses.map(m=>{const t=temposMes(m);
-      return [m+" (%)",t.length?Math.round(100*t.filter(v=>v<=10).length/t.length):0]}));
+      const dentro=t.filter(v=>v<=10).length,pct=t.length?Math.round(100*dentro/t.length):0;
+      return [rotulo(m),pct,`${rotulo(m)}\nMeta de 10 min: ${pct}%\nDentro da meta: ${dentro} de ${t.length} respostas`]}));
     document.getElementById("logs").innerHTML=logs.slice(-6).reverse()
       .map(l=>`<div class="bar-row"><span>${esc(fmtDataHora(l.data_hora))}</span><b>${esc(l.status)}</b><small>${esc(l.detalhe)}</small></div>`).join("")||"<p class='muted'>Sem logs ainda.</p>";
     if(logs.length)document.getElementById("atualizado").textContent="Última atualização: "+fmtDataHora(logs[logs.length-1].data_hora)+" (horário de Brasília)";
     const sel=document.getElementById("f-tema");sel.length=1;
     [...new Set(com.map(c=>c["Tema/formato"]))].sort().forEach(t=>sel.add(new Option(t,t)));
-    ["f-busca","f-status","f-tema","f-mes"].forEach(id=>document.getElementById(id).addEventListener("input",render));
+    ["f-busca","f-status","f-tema","f-mes","f-ano"].forEach(id=>document.getElementById(id).addEventListener("input",render));
     render();
   }catch(e){document.body.insertAdjacentHTML("beforeend",`<p style="padding:0 32px;color:#a50e0e">Erro ao carregar os CSVs (${esc(e.message)}). Abra via GitHub Pages ou um servidor local — fetch não funciona em file://.</p>`)}
 }
