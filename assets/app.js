@@ -84,9 +84,9 @@ function render(){
 }
 async function carregar(){
   try{
-    const [com,posts,resumo,logs]=await Promise.all([
+    const [com,posts,resumo,logs,monitoramento]=await Promise.all([
       load("data/comentarios.csv"),load("data/posts.csv"),
-      load("data/resumo_diario.csv").catch(()=>[]),load("logs/atualizacoes.csv").catch(()=>[])]);
+      load("data/resumo_diario.csv").catch(()=>[]),load("logs/atualizacoes.csv").catch(()=>[]),load("logs/monitoramento.csv").catch(()=>[])]);
     comentarios=com;
     const resp=com.filter(c=>c["Respondido?"]==="Sim").length;
     document.getElementById("k-comentarios").textContent=fmt(com.length);
@@ -162,6 +162,7 @@ async function carregar(){
     document.getElementById("logs").innerHTML=logs.slice(-6).reverse()
       .map(l=>`<div class="bar-row"><span>${esc(fmtDataHora(l.data_hora))}</span><b>${esc(l.status)}</b><small>${esc(l.detalhe)}</small></div>`).join("")||"<p class='muted'>Sem logs ainda.</p>";
     if(logs.length)document.getElementById("atualizado").textContent="Última atualização: "+fmtDataHora(logs[logs.length-1].data_hora)+" (horário de Brasília)";
+    if(monitoramento.length)document.getElementById("ultimo-monitoramento").textContent="Último monitoramento: "+fmtDataHora(monitoramento[monitoramento.length-1].data_hora)+" (horário de Brasília)";
     const sel=document.getElementById("f-tema");sel.length=1;
     [...new Set(com.map(c=>c["Tema/formato"]))].sort().forEach(t=>sel.add(new Option(t,t)));
     ["f-busca","f-status","f-tema","f-mes","f-ano"].forEach(id=>document.getElementById(id).addEventListener("input",render));
