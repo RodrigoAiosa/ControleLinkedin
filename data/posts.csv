@@ -1,20 +1,62 @@
 ID do post,Data (exibida),Data (aprox.),Post (título/primeira linha),Tema/formato,URL,Impressões,Reações,Comentários (total exibido),Compartilhamentos,Comentários de terceiros,Respondidos,Pendentes,Taxa de resposta
-1,3 h,29/12/2026,É só ligar as tabelas.,Power BI / modelagem,https://www.linkedin.com/feed/update/urn:li:activity:7543647079324135425/,49,1,2,0,1,1,0,1
-2,1 d,28/12/2026,"Não sou contra a tecnologia, mas sim o uso que os ""ispecialistas"" fazem dela...",Imagem/meme IA,https://www.linkedin.com/feed/update/urn:li:activity:7543164066765111296/,348,4,2,0,1,1,0,1
-3,3 d,26/12/2026,"Planilha de 180 abas, uma chamada ""Banco de Dados""",Imagem/meme planilha,https://www.linkedin.com/feed/update/urn:li:activity:7542568670720557056/,16355,107,8,2,4,4,0,1
-4,4 d,25/12/2026,Quero os dados em tempo real / Carlos atualizando planilhas,Imagem/meme planilha,https://www.linkedin.com/feed/update/urn:li:activity:7542236661686894593/,321,1,2,0,1,1,0,1
-5,5 d,24/12/2026,"História da ""Dedé"" que confere os números da IA",Imagem/meme IA,https://www.linkedin.com/feed/update/urn:li:activity:7541565224244637696/,54432,308,21,10,11,11,0,1
-6,6 d,23/12/2026,Expectativa vs. realidade do dashboard,Imagem/meme dashboard,https://www.linkedin.com/feed/update/urn:li:activity:7541431661117358080/,92,1,2,0,1,1,0,1
-7,6 d,23/12/2026,E se você pudesse escrever uma pergunta de negócio e receber um projeto de Power BI pronto?,API Atlas,https://www.linkedin.com/feed/update/urn:li:activity:7541231109142065153/,85,1,2,0,1,1,0,1
-8,6 d,23/12/2026,💡 Dica rápida de qualidade de dados:,Raio-X,https://www.linkedin.com/feed/update/urn:li:activity:7541177241192325120/,122,2,2,0,1,1,0,1
-9,1 sem,16–22/12/2026,O número estava lindo. Só não era verdade.,IA / número inventado,https://www.linkedin.com/feed/update/urn:li:activity:7540852549139152897/,287,9,1,1,1,1,0,1
-10,1 sem,16–22/12/2026,🤔 Quantas vezes o mesmo cliente aparece na sua base com nomes diferentes?,Raio-X,https://www.linkedin.com/feed/update/urn:li:activity:7540729792573218816/,313,1,2,0,1,1,0,1
-11,1 sem,16–22/12/2026,🤔 Quantas vezes o mesmo cliente aparece na sua base com nomes diferentes? (outra publicação),Raio-X,https://www.linkedin.com/feed/update/urn:li:activity:7540367402866290688/,169,0,2,0,1,1,0,1
-12,1 sem,16–22/12/2026,"Abrir o Power BI Desktop e já encontrar o modelo pronto, relacionado, com medidas DAX escritas.",BI Data Generator PRO,https://www.linkedin.com/feed/update/urn:li:activity:7539290980919783424/,99,0,2,0,1,1,0,1
-13,2 sem,09–15/12/2026,🔬 Sua planilha está te enganando?,Raio-X,https://www.linkedin.com/feed/update/urn:li:activity:7538374520420843521/,361,1,1,0,1,1,0,1
-14,2 sem,09–15/12/2026,💡 Dica rápida de qualidade de dados:,Raio-X,https://www.linkedin.com/feed/update/urn:li:activity:7537888366965559296/,73,0,1,0,1,1,0,1
-15,2 sem,09–15/12/2026,🎁 Ferramenta gratuita para quem trabalha com planilhas:,Raio-X,https://www.linkedin.com/feed/update/urn:li:activity:7537553362368749569/,373,0,2,0,1,1,0,1
-16,2 sem,09–15/12/2026,DESTA VEZ A GENTE VAI TRANSFORMAR A EMPRESA,Imagem/meme Excel,https://www.linkedin.com/feed/update/urn:li:activity:7536815904077119488/,3215,39,2,2,2,2,0,1
-17,3 sem,02–08/12/2026,Teste de forma gratuita: (vídeo do Raio-X),Raio-X / vídeo,https://www.linkedin.com/feed/update/urn:li:activity:7534958943626936320/,66,1,1,0,1,1,0,1
-18,3 sem,02–08/12/2026,Todo dashboard manual morre um dia.,Automação / Anatel,https://www.linkedin.com/feed/update/urn:li:activity:7534309755675115521/,367,1,1,0,0,0,0,
-"Post 18 teve só um comentário do próprio Rodrigo (link do ReclamacaoAnatel), sem comentários de terceiros.",,,,,,,,,,,,,
+1,,30/12/2026,Publicação de Ilário Farias (resposta ao comentário de Rodrigo),Interação em comentário,https://www.linkedin.com/feed/update/urn:li:activity:7539856909743517696/,0,0,1,0,1,1,0,1.0
+2,3 h,29/12/2026,É só ligar as tabelas.,Power BI / modelagem,https://www.linkedin.com/feed/update/urn:li:activity:7543647079324135425/,49,1,2,0,1,1,0,1.0
+3,1 d,28/12/2026,"Não sou contra a tecnologia, mas sim o uso que os ""ispecialistas"" fazem dela...",Imagem/meme IA,https://www.linkedin.com/feed/update/urn:li:activity:7543164066765111296/,348,4,2,0,1,1,0,1.0
+4,3 d,26/12/2026,"Planilha de 180 abas, uma chamada ""Banco de Dados""",Imagem/meme planilha,https://www.linkedin.com/feed/update/urn:li:activity:7542568670720557056/,16355,107,8,2,4,4,0,1.0
+5,4 d,25/12/2026,Quero os dados em tempo real / Carlos atualizando planilhas,Imagem/meme planilha,https://www.linkedin.com/feed/update/urn:li:activity:7542236661686894593/,321,1,2,0,1,1,0,1.0
+6,5 d,24/12/2026,"História da ""Dedé"" que confere os números da IA",Imagem/meme IA,https://www.linkedin.com/feed/update/urn:li:activity:7541565224244637696/,54432,308,21,10,11,11,0,1.0
+7,6 d,23/12/2026,💡 Dica rápida de qualidade de dados:,Raio-X,https://www.linkedin.com/feed/update/urn:li:activity:7541177241192325120/,122,2,2,0,1,1,0,1.0
+8,6 d,23/12/2026,Expectativa vs. realidade do dashboard,Imagem/meme dashboard,https://www.linkedin.com/feed/update/urn:li:activity:7541431661117358080/,92,1,2,0,1,1,0,1.0
+9,6 d,23/12/2026,E se você pudesse escrever uma pergunta de negócio e receber um projeto de Power BI pronto?,API Atlas,https://www.linkedin.com/feed/update/urn:li:activity:7541231109142065153/,85,1,2,0,1,1,0,1.0
+10,,22/12/2026,"Plantar, pulverizar, adubar ou colher hoje?",Histórico ago–nov/2026,https://www.linkedin.com/feed/update/urn:li:activity:7528621810171629569/,204,3,1,0,1,1,0,1.0
+11,,26/11/2026,Parei de atualizar painel na mão…,Histórico ago–nov/2026,https://www.linkedin.com/feed/update/urn:li:activity:7530604569333039104/,219,3,1,0,1,1,0,1.0
+12,,19/11/2026,PL-300,Histórico ago–nov/2026,https://www.linkedin.com/feed/update/urn:li:activity:7529336219705610240/,422,1,1,0,1,1,0,1.0
+13,,18/11/2026,diversificar portfólio Power BI,Histórico ago–nov/2026,https://www.linkedin.com/feed/update/urn:li:activity:7528666921500790784/,142,1,1,0,1,1,0,1.0
+14,,16/11/2026,modelo dimensional,Histórico ago–nov/2026,https://www.linkedin.com/feed/update/urn:li:activity:7527826273386209280/,404,1,1,0,1,1,0,1.0
+15,,15/11/2026,treinar Power BI,Histórico ago–nov/2026,https://www.linkedin.com/feed/update/urn:li:activity:7526928130125713408/,439,2,1,0,1,1,0,1.0
+16,,14/11/2026,celular sem sinal,Histórico ago–nov/2026,https://www.linkedin.com/feed/update/urn:li:activity:7527081772011069440/,133,0,1,0,1,1,0,1.0
+17,,12/11/2026,BI Data Generator,Histórico ago–nov/2026,https://www.linkedin.com/feed/update/urn:li:activity:7526616799090696192/,380,2,1,0,1,1,0,1.0
+18,,11/11/2026,PL-300,Histórico ago–nov/2026,https://www.linkedin.com/feed/update/urn:li:activity:7526203361461964800/,348,1,1,0,1,1,0,1.0
+19,,05/11/2026,treinar Power BI,Histórico ago–nov/2026,https://www.linkedin.com/feed/update/urn:li:activity:7524207228199817216/,147,1,1,0,1,1,0,1.0
+20,,03/11/2026,Cansado de procurar bases…,Histórico ago–nov/2026,https://www.linkedin.com/feed/update/urn:li:activity:7523304258419544064/,122,3,2,0,2,2,0,1.0
+21,,02/11/2026,Cansado de procurar bases…,Histórico ago–nov/2026,https://www.linkedin.com/feed/update/urn:li:activity:7522724403499950081/,256,4,1,0,1,1,0,1.0
+22,,01/11/2026,BI Data Generator,Histórico ago–nov/2026,https://www.linkedin.com/feed/update/urn:li:activity:7522757653589274624/,96,0,1,0,1,1,0,1.0
+23,,29/10/2026,diversificar portfólio,Histórico ago–nov/2026,https://www.linkedin.com/feed/update/urn:li:activity:7521729597453828096/,236,2,1,0,1,1,0,1.0
+24,,28/10/2026,BI Data Generator Eleve,Histórico ago–nov/2026,https://www.linkedin.com/feed/update/urn:li:activity:7521221389903712256/,379,2,1,0,1,1,0,1.0
+25,,28/10/2026,DAX/Power Query bagunçado,Histórico ago–nov/2026,https://www.linkedin.com/feed/update/urn:li:activity:7520951108870221824/,206,1,1,0,1,1,0,1.0
+26,,27/10/2026,PL-300,Histórico ago–nov/2026,https://www.linkedin.com/feed/update/urn:li:activity:7520983429761511424/,386,1,1,0,1,1,0,1.0
+27,,27/10/2026,diversificar portfólio,Histórico ago–nov/2026,https://www.linkedin.com/feed/update/urn:li:activity:7520940895773392896/,856,6,1,0,1,1,0,1.0
+28,,17/10/2026,BI Data Generator Eleve,Histórico ago–nov/2026,https://www.linkedin.com/feed/update/urn:li:activity:7516478884993732608/,280,3,1,0,1,1,0,1.0
+29,,12/10/2026,Toda análise começa… de onde vêm os dados?,Histórico ago–nov/2026,https://www.linkedin.com/feed/update/urn:li:activity:7515339734802440193/,186,1,1,0,1,1,0,1.0
+30,,02/10/2026,indicadores econômicos,Histórico ago–nov/2026,https://www.linkedin.com/feed/update/urn:li:activity:7511930954337157120/,456,0,1,0,1,1,0,1.0
+31,,29/09/2026,Cansado de procurar bases…,Histórico ago–nov/2026,https://www.linkedin.com/feed/update/urn:li:activity:7510802844854272001/,519,4,1,0,1,1,0,1.0
+32,,25/09/2026,BI Data Generator dados fictícios,Histórico ago–nov/2026,https://www.linkedin.com/feed/update/urn:li:activity:7504605008173293568/,608,1,1,0,1,1,0,1.0
+33,,25/09/2026,vagas/planilha,Histórico ago–nov/2026,https://www.linkedin.com/feed/update/urn:li:activity:7509095205707345920/,321,5,1,0,1,1,0,1.0
+34,,20/09/2026,BI Data Generator Pratique BI,Histórico ago–nov/2026,https://www.linkedin.com/feed/update/urn:li:activity:7507091161044520960/,742,7,1,0,1,1,0,1.0
+35,,14/09/2026,vídeo sem texto,Histórico ago–nov/2026,https://www.linkedin.com/feed/update/urn:li:activity:7503086638084984832/,922,4,1,0,1,1,0,1.0
+36,,14/09/2026,Hoje não é apenas sobre números…,Histórico ago–nov/2026,https://www.linkedin.com/feed/update/urn:li:activity:7505231713451704320/,256,1,1,0,1,1,0,1.0
+37,,11/09/2026,imagem sem texto,Histórico ago–nov/2026,https://www.linkedin.com/feed/update/urn:li:activity:7504177712383668224/,801,17,1,0,1,1,0,1.0
+38,,09/09/2026,planilha manual a dashboard,Histórico ago–nov/2026,https://www.linkedin.com/feed/update/urn:li:activity:7503586696895135744/,703,13,1,0,1,1,0,1.0
+39,,07/09/2026,documento BI Data Generator,Histórico ago–nov/2026,https://www.linkedin.com/feed/update/urn:li:activity:7502716853337632768/,729,4,1,0,1,1,0,1.0
+40,,03/09/2026,Em 48h tivemos esse alcance…,Histórico ago–nov/2026,https://www.linkedin.com/feed/update/urn:li:activity:7500310783680143360/,67042,427,4,0,4,4,0,1.0
+41,,02/09/2026,BI Data Generator Pratique BI,Histórico ago–nov/2026,https://www.linkedin.com/feed/update/urn:li:activity:7500826604244348928/,1765,13,1,0,1,1,0,1.0
+42,,31/08/2026,cobranças indevidas/TIM,Histórico ago–nov/2026,https://www.linkedin.com/feed/update/urn:li:activity:7499597133927460864/,4487,21,3,0,3,3,0,1.0
+43,,31/08/2026,,Histórico ago–nov/2026,https://www.linkedin.com/feed/update/urn:li:activity:7500104345108209664/,378,2,1,0,1,1,0,1.0
+44,,24/08/2026,planilha bruta a decisão,Histórico ago–nov/2026,https://www.linkedin.com/feed/update/urn:li:activity:7495254890751930368/,769,8,1,0,1,1,0,1.0
+45,,20/08/2026,500 procuras/18 mentorias,Histórico ago–nov/2026,https://www.linkedin.com/feed/update/urn:li:activity:7496341731982893056/,2249,35,2,0,2,2,0,1.0
+46,,20/08/2026,gráfico interativo,Histórico ago–nov/2026,https://www.linkedin.com/feed/update/urn:li:activity:7495847939785932800/,1303,16,2,0,2,2,0,1.0
+47,,18/08/2026,vídeo sem texto,Histórico ago–nov/2026,https://www.linkedin.com/feed/update/urn:li:activity:7495396597422243840/,363,8,1,0,1,1,0,1.0
+48,,18/08/2026,Casas Bahia,Histórico ago–nov/2026,https://www.linkedin.com/feed/update/urn:li:activity:7495109583930265600/,5667,137,1,0,1,1,0,1.0
+49,,14/08/2026,,Histórico ago–nov/2026,https://www.linkedin.com/feed/update/urn:li:activity:7493335109949972480/,372,4,1,0,1,1,0,1.0
+50,,06/08/2026,,Histórico ago–nov/2026,https://www.linkedin.com/feed/update/urn:li:activity:7491148274431684608/,410,8,1,0,1,1,0,1.0
+51,,05/08/2026,,Histórico ago–nov/2026,https://www.linkedin.com/feed/update/urn:li:activity:7490246618567356417/,255,2,2,0,2,2,0,1.0
+52,,03/08/2026,,Histórico ago–nov/2026,https://www.linkedin.com/feed/update/urn:li:activity:7489453422287704064/,329,4,1,0,1,1,0,1.0
+53,1 sem,16–22/12/2026,O número estava lindo. Só não era verdade.,IA / número inventado,https://www.linkedin.com/feed/update/urn:li:activity:7540852549139152897/,287,9,1,1,1,1,0,1.0
+54,1 sem,16–22/12/2026,🤔 Quantas vezes o mesmo cliente aparece na sua base com nomes diferentes?,Raio-X,https://www.linkedin.com/feed/update/urn:li:activity:7540729792573218816/,313,1,2,0,1,1,0,1.0
+55,1 sem,16–22/12/2026,🤔 Quantas vezes o mesmo cliente aparece na sua base com nomes diferentes? (outra publicação),Raio-X,https://www.linkedin.com/feed/update/urn:li:activity:7540367402866290688/,169,0,2,0,1,1,0,1.0
+56,1 sem,16–22/12/2026,"Abrir o Power BI Desktop e já encontrar o modelo pronto, relacionado, com medidas DAX escritas.",BI Data Generator PRO,https://www.linkedin.com/feed/update/urn:li:activity:7539290980919783424/,99,0,2,0,1,1,0,1.0
+57,2 sem,09–15/12/2026,🎁 Ferramenta gratuita para quem trabalha com planilhas:,Raio-X,https://www.linkedin.com/feed/update/urn:li:activity:7537553362368749569/,373,0,2,0,1,1,0,1.0
+58,2 sem,09–15/12/2026,💡 Dica rápida de qualidade de dados:,Raio-X,https://www.linkedin.com/feed/update/urn:li:activity:7537888366965559296/,73,0,1,0,1,1,0,1.0
+59,2 sem,09–15/12/2026,🔬 Sua planilha está te enganando?,Raio-X,https://www.linkedin.com/feed/update/urn:li:activity:7538374520420843521/,361,1,1,0,1,1,0,1.0
+60,2 sem,09–15/12/2026,DESTA VEZ A GENTE VAI TRANSFORMAR A EMPRESA,Imagem/meme Excel,https://www.linkedin.com/feed/update/urn:li:activity:7536815904077119488/,3215,39,2,2,2,2,0,1.0
+61,3 sem,02–08/12/2026,Teste de forma gratuita: (vídeo do Raio-X),Raio-X / vídeo,https://www.linkedin.com/feed/update/urn:li:activity:7534958943626936320/,66,1,1,0,1,1,0,1.0
