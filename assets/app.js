@@ -26,6 +26,37 @@ function bars(el,entries){
   const max=Math.max(...entries.map(e=>e[1]),1);
   el.innerHTML=entries.map(([k,v,tip])=>`<div class="bar-row" data-tip="${esc(tip||(k+": "+fmt(v)))}" tabindex="0"><span>${esc(k)}</span><b>${fmt(v)}</b><div class="bar"><i style="width:${100*v/max}%"></i></div></div>`).join("");
 }
+
+// GRÁFICOS TRADICIONAIS (SVG, sem biblioteca): colunas, linha e rosca, com tooltip
+const CORES=["#0b5ed7","#198754","#fd7e14","#6f42c1","#d63384","#0dcaf0","#ffc107","#6c757d","#20c997","#e83e8c","#6610f2","#adb5bd"];
+function graficoColunas(el,dados,unidade=""){
+  const W=560,H=240,base=205,topo=18,max=Math.max(...dados.map(d=>d[1]),1);
+  const passo=W/dados.length,larg=Math.min(34,passo*.62);
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" class="grafico" role="img">`+
+   [0,.25,.5,.75,1].map(f=>{const y=base-(base-topo)*f;return `<line x1="0" x2="${W}" y1="${y}" y2="${y}" class="grade"/><text x="2" y="${y-3}" class="eixo">${fmt(Math.round(max*f))}</text>`}).join("")+
+   dados.map((d,i)=>{const h=(base-topo)*d[1]/max,x=i*passo+(passo-larg)/2;
+     return `<g class="ponto" data-tip="${esc(d[2]||(d[0]+": "+fmt(d[1])+unidade))}"><rect x="${x}" y="${base-h}" width="${larg}" height="${Math.max(h,1)}" rx="3" fill="${CORES[i%CORES.length]}"/><text x="${x+larg/2}" y="${base-h-5}" text-anchor="middle" class="valor">${fmt(d[1])}</text><text x="${x+larg/2}" y="${base+16}" text-anchor="middle" class="eixo">${esc(d[0].slice(0,3))}</text></g>`}).join("")+"</svg>";
+}
+function graficoLinha(el,dados,unidade=""){
+  const W=560,H=240,base=205,topo=18,max=Math.max(...dados.map(d=>d[1]),1),passo=W/(dados.length-1||1);
+  const pts=dados.map((d,i)=>[i*passo,base-(base-topo)*d[1]/max]);
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" class="grafico" role="img">`+
+   [0,.25,.5,.75,1].map(f=>{const y=base-(base-topo)*f;return `<line x1="0" x2="${W}" y1="${y}" y2="${y}" class="grade"/><text x="2" y="${y-3}" class="eixo">${fmt(Math.round(max*f))}</text>`}).join("")+
+   `<polyline points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="#0b5ed7" stroke-width="3" stroke-linejoin="round"/>`+
+   dados.map((d,i)=>`<g class="ponto" data-tip="${esc(d[2]||(d[0]+": "+fmt(d[1])+unidade))}"><circle cx="${pts[i][0]}" cy="${pts[i][1]}" r="5" fill="#fff" stroke="#0b5ed7" stroke-width="3"/><text x="${pts[i][0]}" y="${pts[i][1]-11}" text-anchor="middle" class="valor">${fmt(d[1])}</text><text x="${pts[i][0]}" y="${base+16}" text-anchor="middle" class="eixo">${esc(d[0].slice(0,3))}</text></g>`).join("")+"</svg>";
+}
+function graficoRosca(el,dados){
+  const total=dados.reduce((s,d)=>s+d[1],0)||1;let ang=-Math.PI/2;
+  const cx=110,cy=110,r=88,ri=54;
+  const arcos=dados.map((d,i)=>{const frac=d[1]/total,a2=ang+frac*Math.PI*2;
+    const p=(rad,a)=>[cx+rad*Math.cos(a),cy+rad*Math.sin(a)];
+    const grande=frac>.5?1:0;
+    const path=`M ${p(r,ang)} A ${r} ${r} 0 ${grande} 1 ${p(r,a2)} L ${p(ri,a2)} A ${ri} ${ri} 0 ${grande} 0 ${p(ri,ang)} Z`;
+    ang=a2;
+    return `<path d="${path}" fill="${CORES[i%CORES.length]}" class="ponto" data-tip="${esc(d[0]+": "+fmt(d[1])+" ("+Math.round(100*frac)+"%)")}"/>`}).join("");
+  el.innerHTML=`<div class="rosca-wrap"><svg viewBox="0 0 220 220" class="grafico rosca" role="img">${arcos}<text x="${cx}" y="${cy-2}" text-anchor="middle" class="rosca-total">${fmt(total)}</text><text x="${cx}" y="${cy+18}" text-anchor="middle" class="eixo">comentários</text></svg>`+
+   `<ul class="legenda">${dados.map((d,i)=>`<li><i style="background:${CORES[i%CORES.length]}"></i>${esc(d[0])} <b>${fmt(d[1])}</b></li>`).join("")}</ul></div>`;
+}
 let comentarios=[];
 function render(){
   const busca=document.getElementById("f-busca").value.toLowerCase();
@@ -68,9 +99,9 @@ async function carregar(){
     const mesesAno=NOMES.map((_,i)=>String(i+1).padStart(2,"0")+"/2026");
     const rotulo=m=>NOMES[+m.slice(0,2)-1]+"/2026";
     const countBy=key=>Object.entries(com.reduce((a,c)=>(a[c[key]]=(a[c[key]]||0)+1,a),{})).sort((a,b)=>b[1]-a[1]);
-    bars(document.getElementById("chart-tema"),countBy("Tema/formato"));
+    graficoRosca(document.getElementById("chart-tema"),countBy("Tema/formato").slice(0,8));
     bars(document.getElementById("chart-autores"),countBy("Autor do comentário").slice(0,8));
-    bars(document.getElementById("chart-evolucao"),mesesAno.map(m=>{
+    graficoLinha(document.getElementById("chart-evolucao"),mesesAno.map(m=>{
       const cs=com.filter(c=>(c["Data/hora do comentário (exata)"]||"").slice(3,10)===m);
       const resp=cs.filter(c=>c["Status"]==="Respondido").length;
       const pct=cs.length?Math.round(100*resp/cs.length):0;
@@ -99,7 +130,7 @@ async function carregar(){
     // Horário de chegada dos comentários (faixas de 3h)
     const faixas=["00–03h","03–06h","06–09h","09–12h","12–15h","15–18h","18–21h","21–24h"];
     const porHora=faixas.map((f,i)=>[f,com.filter(c=>{const h=+(c["Data/hora do comentário (exata)"]||"").slice(11,13);return h>=i*3&&h<i*3+3}).length]);
-    bars(document.getElementById("chart-hora"),porHora);
+    graficoColunas(document.getElementById("chart-hora"),porHora.map(([f,v])=>[f,v,`${f}\nComentários: ${v}`]));
     // Alcance médio por tema (posts únicos com comentários)
     const vistos=new Set(),alc={};
     com.forEach(c=>{const k=c["URL do post"];if(vistos.has(k))return;vistos.add(k);
@@ -110,14 +141,14 @@ async function carregar(){
     // Série mensal jul–dez/2026
     const meses=mesesAno;
     const mesDe=c=>(c["Data/hora do comentário (exata)"]||"").slice(3,10);
-    bars(document.getElementById("chart-mes"),meses.map(m=>{const cs=com.filter(c=>mesDe(c)===m);
+    graficoColunas(document.getElementById("chart-mes"),meses.map(m=>{const cs=com.filter(c=>mesDe(c)===m);
       const resp=cs.filter(c=>c["Status"]==="Respondido").length;
       return [rotulo(m),cs.length,`${rotulo(m)}\nComentários: ${cs.length}\nRespondidos: ${resp}\nPendentes: ${cs.length-resp}\nComentaristas: ${new Set(cs.map(c=>c["Autor do comentário"])).size}`]}));
     const temposMes=m=>com.filter(c=>mesDe(c)===m).map(c=>{
       const a=parseDH(c["Data/hora do comentário (exata)"]),b=parseDH(c["Data/hora da resposta (exata)"]);
       return a&&b?(b-a)/60000:null}).filter(v=>v!=null).sort((x,y)=>x-y);
     const fmtH=m=>Math.round(m/60*10)/10;
-    bars(document.getElementById("chart-tempo-mes"),meses.map(m=>{const t=temposMes(m);
+    graficoColunas(document.getElementById("chart-tempo-mes"),meses.map(m=>{const t=temposMes(m);
       const media=t.length?t.reduce((s,v)=>s+v,0)/t.length:0,med=t.length?t[Math.floor(t.length/2)]:0;
       const f=v=>v<60?Math.round(v)+" min":(v/60).toFixed(1).replace(".",",")+" h";
       return [rotulo(m),t.length?fmtH(media):0,`${rotulo(m)}\nTempo médio: ${t.length?f(media):"sem dados"}\nMediana: ${t.length?f(med):"sem dados"}\nRespostas: ${t.length}`]}));
@@ -125,7 +156,7 @@ async function carregar(){
       const med=t[Math.floor(t.length/2)];
       return `${m}: média ${(t.reduce((s,v)=>s+v,0)/t.length/60).toFixed(1).replace(".",",")} h, mediana ${med<60?Math.round(med)+" min":(med/60).toFixed(1).replace(".",",")+" h"}`}).filter(Boolean);
     if(det.length)document.getElementById("tempo-mes-resumo").textContent=det.join(" · ");
-    bars(document.getElementById("chart-sla-mes"),meses.map(m=>{const t=temposMes(m);
+    graficoLinha(document.getElementById("chart-sla-mes"),meses.map(m=>{const t=temposMes(m);
       const dentro=t.filter(v=>v<=10).length,pct=t.length?Math.round(100*dentro/t.length):0;
       return [rotulo(m),pct,`${rotulo(m)}\nMeta de 10 min: ${pct}%\nDentro da meta: ${dentro} de ${t.length} respostas`]}));
     document.getElementById("logs").innerHTML=logs.slice(-6).reverse()
