@@ -153,3 +153,6 @@ img{max-width:100%}
 .sb-grp h4{margin-bottom:10px}
 .sb input,.sb select{margin:0}
 .sb-nota{margin-top:24px}
+.sb{padding-left:16px;padding-right:16px}
+.sb>*{min-width:0}
+.sb input,.sb select{width:100%;max-width:100%}
