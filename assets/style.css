@@ -125,3 +125,9 @@ footer{max-width:1280px;margin:0 auto;padding:0 32px 32px}
 .det-linha dt{color:#666}.det-linha dd{margin:0;overflow-wrap:anywhere}
 .det-texto{background:#f5f7fb;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.55;white-space:pre-wrap}
 @media(max-width:900px){.app{flex-direction:column}.sb{width:auto;flex:none;height:auto;position:static}}
+.sb{transition:width .28s ease,flex-basis .28s ease,padding .28s ease}
+.app.collapsed .sb{width:0;flex-basis:0;padding-left:0;padding-right:0;overflow:hidden}
+.sb>*{min-width:232px}
+.topbar{display:flex;align-items:center;gap:14px}
+.tgl{min-height:44px;border-radius:9px;border:1px solid #e6e6e8;background:#fff;color:#082c6a;cursor:pointer;padding:0 14px;font-weight:600;font-size:13px;flex:0 0 auto}
+.tgl:hover{border-color:#0b3d91}

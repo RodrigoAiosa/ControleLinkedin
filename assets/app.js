@@ -211,3 +211,12 @@ document.addEventListener("keydown",e=>{
 });
 document.getElementById("drawer-fechar").addEventListener("click",fecharDrawer);
 drawerFundo.addEventListener("click",fecharDrawer);
+
+// MENU RETRÁTIL: recolhe/expande a sidebar de filtros
+const btnMenu=document.getElementById("btn-menu");
+btnMenu.addEventListener("click",()=>{
+  const app=document.querySelector(".app");
+  const recolhido=app.classList.toggle("collapsed");
+  btnMenu.setAttribute("aria-expanded",String(!recolhido));
+  btnMenu.setAttribute("aria-label",recolhido?"Expandir menu de filtros":"Recolher menu de filtros");
+});
