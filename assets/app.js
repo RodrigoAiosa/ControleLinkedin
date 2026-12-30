@@ -71,8 +71,9 @@ async function carregar(){
       const med=tempos[Math.floor(tempos.length/2)];
       const pct=lim=>Math.round(100*tempos.filter(v=>v<=lim).length/tempos.length);
       const fmtT=m=>m<60?Math.round(m)+" min":m<1440?(m/60).toFixed(1).replace(".",",")+" h":(m/1440).toFixed(1).replace(".",",")+" d";
+      const media=tempos.reduce((s,v)=>s+v,0)/tempos.length;
       document.getElementById("tempo-resumo").textContent=
-        `Mediana ${fmtT(med)} · ${pct(10)}% em até 10 min (meta) · ${pct(60)}% em até 1 h`;
+        `Média ${fmtT(media)} · mediana ${fmtT(med)} · ${pct(10)}% em até 10 min (meta) · ${pct(60)}% em até 1 h`;
       bars(document.getElementById("chart-tempo"),[
         ["Até 10 min",tempos.filter(v=>v<=10).length],
         ["10 min a 1 h",tempos.filter(v=>v>10&&v<=60).length],
@@ -93,6 +94,22 @@ async function carregar(){
     bars(document.getElementById("chart-alcance"),
       Object.entries(alc).map(([t,v])=>[t,Math.round(v.reduce((s,x)=>s+x,0)/v.length)]).sort((a,b)=>b[1]-a[1]));
     bars(document.getElementById("chart-quem"),countBy("Quem respondeu"));
+    // Série mensal jul–dez/2026
+    const meses=["07/2026","08/2026","09/2026","10/2026","11/2026","12/2026"];
+    const mesDe=c=>(c["Data/hora do comentário (exata)"]||"").slice(3,10);
+    bars(document.getElementById("chart-mes"),meses.map(m=>[m,com.filter(c=>mesDe(c)===m).length]));
+    const temposMes=m=>com.filter(c=>mesDe(c)===m).map(c=>{
+      const a=parseDH(c["Data/hora do comentário (exata)"]),b=parseDH(c["Data/hora da resposta (exata)"]);
+      return a&&b?(b-a)/60000:null}).filter(v=>v!=null).sort((x,y)=>x-y);
+    const fmtH=m=>Math.round(m/60*10)/10;
+    bars(document.getElementById("chart-tempo-mes"),meses.map(m=>{const t=temposMes(m);
+      return [m+" (h)",t.length?fmtH(t.reduce((s,v)=>s+v,0)/t.length):0]}));
+    const det=meses.map(m=>{const t=temposMes(m);if(!t.length)return null;
+      const med=t[Math.floor(t.length/2)];
+      return `${m}: média ${(t.reduce((s,v)=>s+v,0)/t.length/60).toFixed(1).replace(".",",")} h, mediana ${med<60?Math.round(med)+" min":(med/60).toFixed(1).replace(".",",")+" h"}`}).filter(Boolean);
+    if(det.length)document.getElementById("tempo-mes-resumo").textContent=det.join(" · ");
+    bars(document.getElementById("chart-sla-mes"),meses.map(m=>{const t=temposMes(m);
+      return [m+" (%)",t.length?Math.round(100*t.filter(v=>v<=10).length/t.length):0]}));
     document.getElementById("logs").innerHTML=logs.slice(-6).reverse()
       .map(l=>`<div class="bar-row"><span>${esc(fmtDataHora(l.data_hora))}</span><b>${esc(l.status)}</b><small>${esc(l.detalhe)}</small></div>`).join("")||"<p class='muted'>Sem logs ainda.</p>";
     if(logs.length)document.getElementById("atualizado").textContent="Última atualização: "+fmtDataHora(logs[logs.length-1].data_hora)+" (horário de Brasília)";
