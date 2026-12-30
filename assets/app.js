@@ -63,7 +63,9 @@ async function carregar(){
     const countBy=key=>Object.entries(com.reduce((a,c)=>(a[c[key]]=(a[c[key]]||0)+1,a),{})).sort((a,b)=>b[1]-a[1]);
     bars(document.getElementById("chart-tema"),countBy("Tema/formato"));
     bars(document.getElementById("chart-autores"),countBy("Autor do comentário").slice(0,8));
-    bars(document.getElementById("chart-evolucao"),resumo.map(r=>[r.data,+r.comentarios]));
+    bars(document.getElementById("chart-evolucao"),["08/2026","09/2026","10/2026","11/2026","12/2026"].map(m=>{
+      const cs=com.filter(c=>(c["Data/hora do comentário (exata)"]||"").slice(3,10)===m);
+      return [m+" (%)",cs.length?Math.round(100*cs.filter(c=>c["Status"]==="Respondido").length/cs.length):0]}));
     // Tempo de resposta exato + SLA de 10 minutos
     const parseDH=s=>{const m=(s||"").match(/(\d{2})\/(\d{2})\/(\d{4}) (\d{2}):(\d{2}):(\d{2})/);return m?new Date(+m[3],+m[2]-1,+m[1],+m[4],+m[5],+m[6]):null};
     const tempos=com.map(c=>{const a=parseDH(c["Data/hora do comentário (exata)"]),b=parseDH(c["Data/hora da resposta (exata)"]);return a&&b?(b-a)/60000:null}).filter(v=>v!=null).sort((x,y)=>x-y);
