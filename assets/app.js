@@ -71,6 +71,18 @@ function render(){
     (!busca||JSON.stringify(c).toLowerCase().includes(busca)));
   // Doherty: feedback imediato do filtro
   atualizarIndicadores(rows);
+  const nomeMes={"01":"Janeiro","02":"Fevereiro","03":"Março","04":"Abril","05":"Maio","06":"Junho","07":"Julho","08":"Agosto","09":"Setembro","10":"Outubro","11":"Novembro","12":"Dezembro"};
+  const ativos=[];
+  if(busca)ativos.push(["Busca",document.getElementById("f-busca").value,"f-busca"]);
+  if(status)ativos.push(["Status",status,"f-status"]);
+  if(tema)ativos.push(["Tema",tema,"f-tema"]);
+  if(ano)ativos.push(["Ano",ano,"f-ano"]);
+  if(mes)ativos.push(["Mês",nomeMes[mes],"f-mes"]);
+  document.getElementById("filtros-ativos").innerHTML=
+    `<span class="fa-rotulo">Filtros:</span>`+
+    (ativos.length?ativos.map(([k,v,id])=>`<span class="chip">${esc(k)}: <b>${esc(v)}</b><button type="button" data-limpar="${id}" aria-label="Remover filtro ${esc(k)}">×</button></span>`).join("")
+    :`<span class="chip chip-vazio">Nenhum filtro selecionado</span>`)+
+    (ativos.length?`<button type="button" class="chip-limpar-todos" id="limpar-filtros">Limpar todos</button>`:"");
   document.getElementById("contador-resultados").textContent=
     rows.length===comentarios.length?`${fmt(rows.length)} comentários`:`${fmt(rows.length)} de ${fmt(comentarios.length)} comentários`;
   document.querySelector("#tabela tbody").innerHTML=rows.map(c=>`<tr data-detalhe="${comentarios.indexOf(c)}" tabindex="0" title="Clique para ver os detalhes">
@@ -271,4 +283,14 @@ btnMenu.addEventListener("click",()=>{
   const recolhido=app.classList.toggle("collapsed");
   btnMenu.setAttribute("aria-expanded",String(!recolhido));
   btnMenu.setAttribute("aria-label",recolhido?"Expandir menu de filtros":"Recolher menu de filtros");
+});
+
+// Chips de filtros ativos: remover um ou limpar todos
+document.addEventListener("click",e=>{
+  const btn=e.target.closest("[data-limpar]");
+  if(btn){document.getElementById(btn.dataset.limpar).value="";render();return}
+  if(e.target.id==="limpar-filtros"){
+    ["f-busca","f-status","f-tema","f-mes","f-ano"].forEach(id=>document.getElementById(id).value="");
+    render();
+  }
 });

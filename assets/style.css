@@ -171,3 +171,9 @@ img{max-width:100%}
 @media(max-width:560px){.rosca-wrap{grid-template-columns:1fr}}
 #atualizado{margin-bottom:2px}
 #ultimo-monitoramento{margin-top:0}
+.filtros-ativos{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:20px 32px 0}
+.fa-rotulo{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:#666}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#e8f1fc;color:#082c6a;border:1px solid #b9d4f5;border-radius:999px;padding:7px 8px 7px 14px;font-size:13px}
+.chip button{width:24px;height:24px;border-radius:50%;border:0;background:#0b5ed7;color:#fff;font-size:15px;line-height:1;cursor:pointer}
+.chip-vazio{background:#f1f3f5;color:#666;border-color:#e6e6e8;padding-right:14px}
+.chip-limpar-todos{min-height:36px;border-radius:999px;border:1px solid #e6e6e8;background:#fff;color:#a50e0e;font-weight:600;padding:0 14px;cursor:pointer}
