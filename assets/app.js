@@ -35,7 +35,7 @@ function graficoColunas(el,dados,unidade=""){
   el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" class="grafico" role="img">`+
    [0,.25,.5,.75,1].map(f=>{const y=base-(base-topo)*f;return `<line x1="0" x2="${W}" y1="${y}" y2="${y}" class="grade"/><text x="2" y="${y-3}" class="eixo">${fmt(Math.round(max*f))}</text>`}).join("")+
    dados.map((d,i)=>{const h=(base-topo)*d[1]/max,x=i*passo+(passo-larg)/2;
-     return `<g class="ponto" data-tip="${esc(d[2]||(d[0]+": "+fmt(d[1])+unidade))}"><rect x="${x}" y="${base-h}" width="${larg}" height="${Math.max(h,1)}" rx="3" fill="${CORES[i%CORES.length]}"/><text x="${x+larg/2}" y="${base-h-5}" text-anchor="middle" class="valor">${fmt(d[1])}</text><text x="${x+larg/2}" y="${base+16}" text-anchor="middle" class="eixo">${esc(d[0].slice(0,3))}</text></g>`}).join("")+"</svg>";
+     return `<g class="ponto"><title>${esc(d[2]||(d[0]+": "+fmt(d[1])+unidade))}</title><rect x="${x}" y="${base-h}" width="${larg}" height="${Math.max(h,1)}" rx="3" fill="${CORES[i%CORES.length]}"/><text x="${x+larg/2}" y="${base-h-5}" text-anchor="middle" class="valor">${fmt(d[1])}</text><text x="${x+larg/2}" y="${base+16}" text-anchor="middle" class="eixo">${esc(d[0].slice(0,3))}</text></g>`}).join("")+"</svg>";
 }
 function graficoLinha(el,dados,unidade=""){
   const W=560,H=240,base=205,topo=18,max=Math.max(...dados.map(d=>d[1]),1),passo=W/(dados.length-1||1);
@@ -43,7 +43,7 @@ function graficoLinha(el,dados,unidade=""){
   el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" class="grafico" role="img">`+
    [0,.25,.5,.75,1].map(f=>{const y=base-(base-topo)*f;return `<line x1="0" x2="${W}" y1="${y}" y2="${y}" class="grade"/><text x="2" y="${y-3}" class="eixo">${fmt(Math.round(max*f))}</text>`}).join("")+
    `<polyline points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="#0b5ed7" stroke-width="3" stroke-linejoin="round"/>`+
-   dados.map((d,i)=>`<g class="ponto" data-tip="${esc(d[2]||(d[0]+": "+fmt(d[1])+unidade))}"><circle cx="${pts[i][0]}" cy="${pts[i][1]}" r="5" fill="#fff" stroke="#0b5ed7" stroke-width="3"/><text x="${pts[i][0]}" y="${pts[i][1]-11}" text-anchor="middle" class="valor">${fmt(d[1])}</text><text x="${pts[i][0]}" y="${base+16}" text-anchor="middle" class="eixo">${esc(d[0].slice(0,3))}</text></g>`).join("")+"</svg>";
+   dados.map((d,i)=>`<g class="ponto"><title>${esc(d[2]||(d[0]+": "+fmt(d[1])+unidade))}</title><circle cx="${pts[i][0]}" cy="${pts[i][1]}" r="5" fill="#fff" stroke="#0b5ed7" stroke-width="3"/><text x="${pts[i][0]}" y="${pts[i][1]-11}" text-anchor="middle" class="valor">${fmt(d[1])}</text><text x="${pts[i][0]}" y="${base+16}" text-anchor="middle" class="eixo">${esc(d[0].slice(0,3))}</text></g>`).join("")+"</svg>";
 }
 function graficoRosca(el,dados){
   const total=dados.reduce((s,d)=>s+d[1],0)||1;let ang=-Math.PI/2;
@@ -53,7 +53,7 @@ function graficoRosca(el,dados){
     const grande=frac>.5?1:0;
     const path=`M ${p(r,ang)} A ${r} ${r} 0 ${grande} 1 ${p(r,a2)} L ${p(ri,a2)} A ${ri} ${ri} 0 ${grande} 0 ${p(ri,ang)} Z`;
     ang=a2;
-    return `<path d="${path}" fill="${CORES[i%CORES.length]}" class="ponto" data-tip="${esc(d[0]+": "+fmt(d[1])+" ("+Math.round(100*frac)+"%)")}"/>`}).join("");
+    return `<path d="${path}" fill="${CORES[i%CORES.length]}" class="ponto"><title>${esc(d[0]+": "+fmt(d[1])+" ("+Math.round(100*frac)+"%)")}</title></path>`}).join("");
   el.innerHTML=`<div class="rosca-wrap"><svg viewBox="0 0 220 220" class="grafico rosca" role="img">${arcos}<text x="${cx}" y="${cy-2}" text-anchor="middle" class="rosca-total">${fmt(total)}</text><text x="${cx}" y="${cy+18}" text-anchor="middle" class="eixo">comentários</text></svg>`+
    `<ul class="legenda">${dados.map((d,i)=>`<li><i style="background:${CORES[i%CORES.length]}"></i>${esc(d[0])} <b>${fmt(d[1])}</b></li>`).join("")}</ul></div>`;
 }
