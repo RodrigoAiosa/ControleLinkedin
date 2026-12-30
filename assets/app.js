@@ -70,6 +70,7 @@ function render(){
     (!ano||(c["Data/hora do comentário (exata)"]||"").slice(6,10)===ano)&&
     (!busca||JSON.stringify(c).toLowerCase().includes(busca)));
   // Doherty: feedback imediato do filtro
+  atualizarIndicadores(rows);
   document.getElementById("contador-resultados").textContent=
     rows.length===comentarios.length?`${fmt(rows.length)} comentários`:`${fmt(rows.length)} de ${fmt(comentarios.length)} comentários`;
   document.querySelector("#tabela tbody").innerHTML=rows.map(c=>`<tr data-detalhe="${comentarios.indexOf(c)}" tabindex="0" title="Clique para ver os detalhes">
@@ -82,83 +83,90 @@ function render(){
     <td style="white-space:nowrap"><b>${esc(c["Tempo de resposta"]||"—")}</b></td>
     <td>${esc(c["Texto da resposta"])}</td></tr>`).join("");
 }
+function atualizarIndicadores(com){
+const resp=com.filter(c=>c["Respondido?"]==="Sim").length;
+document.getElementById("k-comentarios").textContent=fmt(com.length);
+document.getElementById("k-respondidos").textContent=fmt(resp);
+document.getElementById("k-pendentes").textContent=fmt(com.length-resp);
+document.getElementById("k-taxa").textContent=(com.length?Math.round(100*resp/com.length):0)+"%";
+document.getElementById("k-autores").textContent=fmt(new Set(com.map(c=>c["Autor do comentário"])).size);
+const postsUnicos={};com.forEach(c=>postsUnicos[c["URL do post"]]=+c["Impressões do post"]||0);
+document.getElementById("k-impressoes").textContent=fmt(Object.values(postsUnicos).reduce((s,v)=>s+v,0));
+const NOMES=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
+const mesesAno=NOMES.map((_,i)=>String(i+1).padStart(2,"0")+"/2026");
+const rotulo=m=>NOMES[+m.slice(0,2)-1]+"/2026";
+const countBy=key=>Object.entries(com.reduce((a,c)=>(a[c[key]]=(a[c[key]]||0)+1,a),{})).sort((a,b)=>b[1]-a[1]);
+graficoRosca(document.getElementById("chart-tema"),countBy("Tema/formato").slice(0,8));
+bars(document.getElementById("chart-autores"),countBy("Autor do comentário").slice(0,8));
+graficoLinha(document.getElementById("chart-evolucao"),mesesAno.map(m=>{
+  const cs=com.filter(c=>(c["Data/hora do comentário (exata)"]||"").slice(3,10)===m);
+  const resp=cs.filter(c=>c["Status"]==="Respondido").length;
+  const pct=cs.length?Math.round(100*resp/cs.length):0;
+  return [rotulo(m),pct,`${rotulo(m)}\nTaxa de resposta: ${pct}%\nRespondidos: ${resp} de ${cs.length}\nPendentes: ${cs.length-resp}`]}));
+// Tempo de resposta exato + SLA de 10 minutos
+const parseDH=s=>{const m=(s||"").match(/(\d{2})\/(\d{2})\/(\d{4}) (\d{2}):(\d{2}):(\d{2})/);return m?new Date(+m[3],+m[2]-1,+m[1],+m[4],+m[5],+m[6]):null};
+const tempos=com.map(c=>{const a=parseDH(c["Data/hora do comentário (exata)"]),b=parseDH(c["Data/hora da resposta (exata)"]);return a&&b?(b-a)/60000:null}).filter(v=>v!=null).sort((x,y)=>x-y);
+if(!tempos.length){document.getElementById("k-tempo-medio").textContent="–";
+document.getElementById("k-tempo-mediana").textContent="sem respostas no filtro";
+document.getElementById("tempo-resumo").textContent="Meta: responder em até 10 minutos.";
+bars(document.getElementById("chart-tempo"),[["Até 10 min",0],["10 min a 1 h",0],["1 h a 24 h",0],["Mais de 24 h",0]]);}
+if(tempos.length){
+  const med=tempos[Math.floor(tempos.length/2)];
+  const media=tempos.reduce((s,v)=>s+v,0)/tempos.length;
+  const pct=lim=>Math.round(100*tempos.filter(v=>v<=lim).length/tempos.length);
+  const fmtT=m=>m<60?Math.round(m)+" min":m<1440?(m/60).toFixed(1).replace(".",",")+" h":(m/1440).toFixed(1).replace(".",",")+" d";
+  document.getElementById("k-tempo-medio").textContent=fmtT(media);
+  document.getElementById("k-tempo-mediana").textContent="mediana: "+fmtT(med);
+  document.getElementById("tempo-resumo").textContent=
+    `Média ${fmtT(media)} · mediana ${fmtT(med)} · ${pct(10)}% em até 10 min (meta) · ${pct(60)}% em até 1 h`;
+  bars(document.getElementById("chart-tempo"),[
+    ["Até 10 min",tempos.filter(v=>v<=10).length],
+    ["10 min a 1 h",tempos.filter(v=>v>10&&v<=60).length],
+    ["1 h a 24 h",tempos.filter(v=>v>60&&v<=1440).length],
+    ["Mais de 24 h",tempos.filter(v=>v>1440).length]]);
+}
+const porDia=Object.entries(com.reduce((a,c)=>{const d=(c["Data/hora do comentário (exata)"]||"").slice(0,10);if(d)a[d]=(a[d]||0)+1;return a},{}))
+  .sort((a,b)=>a[0].slice(6).localeCompare(b[0].slice(6))||a[0].slice(3,5).localeCompare(b[0].slice(3,5))||a[0].slice(0,2).localeCompare(b[0].slice(0,2)));
+bars(document.getElementById("chart-dia"),porDia.slice(-14));
+// Horário de chegada dos comentários (faixas de 3h)
+const faixas=["00–03h","03–06h","06–09h","09–12h","12–15h","15–18h","18–21h","21–24h"];
+const porHora=faixas.map((f,i)=>[f,com.filter(c=>{const h=+(c["Data/hora do comentário (exata)"]||"").slice(11,13);return h>=i*3&&h<i*3+3}).length]);
+graficoColunas(document.getElementById("chart-hora"),porHora.map(([f,v])=>[f,v,`${f}\nComentários: ${v}`]));
+// Alcance médio por tema (posts únicos com comentários)
+const vistos=new Set(),alc={};
+com.forEach(c=>{const k=c["URL do post"];if(vistos.has(k))return;vistos.add(k);
+  const t=c["Tema/formato"];alc[t]=alc[t]||[];alc[t].push(+c["Impressões do post"]||0)});
+bars(document.getElementById("chart-alcance"),
+  Object.entries(alc).map(([t,v])=>[t,Math.round(v.reduce((s,x)=>s+x,0)/v.length)]).sort((a,b)=>b[1]-a[1]));
+bars(document.getElementById("chart-quem"),countBy("Quem respondeu"));
+// Série mensal jul–dez/2026
+const meses=mesesAno;
+const mesDe=c=>(c["Data/hora do comentário (exata)"]||"").slice(3,10);
+graficoColunas(document.getElementById("chart-mes"),meses.map(m=>{const cs=com.filter(c=>mesDe(c)===m);
+  const resp=cs.filter(c=>c["Status"]==="Respondido").length;
+  return [rotulo(m),cs.length,`${rotulo(m)}\nComentários: ${cs.length}\nRespondidos: ${resp}\nPendentes: ${cs.length-resp}\nComentaristas: ${new Set(cs.map(c=>c["Autor do comentário"])).size}`]}));
+const temposMes=m=>com.filter(c=>mesDe(c)===m).map(c=>{
+  const a=parseDH(c["Data/hora do comentário (exata)"]),b=parseDH(c["Data/hora da resposta (exata)"]);
+  return a&&b?(b-a)/60000:null}).filter(v=>v!=null).sort((x,y)=>x-y);
+const fmtH=m=>Math.round(m/60*10)/10;
+graficoColunas(document.getElementById("chart-tempo-mes"),meses.map(m=>{const t=temposMes(m);
+  const media=t.length?t.reduce((s,v)=>s+v,0)/t.length:0,med=t.length?t[Math.floor(t.length/2)]:0;
+  const f=v=>v<60?Math.round(v)+" min":(v/60).toFixed(1).replace(".",",")+" h";
+  return [rotulo(m),t.length?fmtH(media):0,`${rotulo(m)}\nTempo médio: ${t.length?f(media):"sem dados"}\nMediana: ${t.length?f(med):"sem dados"}\nRespostas: ${t.length}`]}));
+const det=meses.map(m=>{const t=temposMes(m);if(!t.length)return null;
+  const med=t[Math.floor(t.length/2)];
+  return `${m}: média ${(t.reduce((s,v)=>s+v,0)/t.length/60).toFixed(1).replace(".",",")} h, mediana ${med<60?Math.round(med)+" min":(med/60).toFixed(1).replace(".",",")+" h"}`}).filter(Boolean);
+if(det.length)document.getElementById("tempo-mes-resumo").textContent=det.join(" · ");
+graficoLinha(document.getElementById("chart-sla-mes"),meses.map(m=>{const t=temposMes(m);
+  const dentro=t.filter(v=>v<=10).length,pct=t.length?Math.round(100*dentro/t.length):0;
+  return [rotulo(m),pct,`${rotulo(m)}\nMeta de 10 min: ${pct}%\nDentro da meta: ${dentro} de ${t.length} respostas`]}));
+}
 async function carregar(){
   try{
     const [com,posts,resumo,logs,monitoramento]=await Promise.all([
       load("data/comentarios.csv"),load("data/posts.csv"),
       load("data/resumo_diario.csv").catch(()=>[]),load("logs/atualizacoes.csv").catch(()=>[]),load("logs/monitoramento.csv").catch(()=>[])]);
     comentarios=com;
-    const resp=com.filter(c=>c["Respondido?"]==="Sim").length;
-    document.getElementById("k-comentarios").textContent=fmt(com.length);
-    document.getElementById("k-respondidos").textContent=fmt(resp);
-    document.getElementById("k-pendentes").textContent=fmt(com.length-resp);
-    document.getElementById("k-taxa").textContent=(com.length?Math.round(100*resp/com.length):0)+"%";
-    document.getElementById("k-autores").textContent=fmt(new Set(com.map(c=>c["Autor do comentário"])).size);
-    document.getElementById("k-impressoes").textContent=fmt(posts.reduce((s,p)=>s+(+p["Impressões"]||0),0));
-    const NOMES=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
-    const mesesAno=NOMES.map((_,i)=>String(i+1).padStart(2,"0")+"/2026");
-    const rotulo=m=>NOMES[+m.slice(0,2)-1]+"/2026";
-    const countBy=key=>Object.entries(com.reduce((a,c)=>(a[c[key]]=(a[c[key]]||0)+1,a),{})).sort((a,b)=>b[1]-a[1]);
-    graficoRosca(document.getElementById("chart-tema"),countBy("Tema/formato").slice(0,8));
-    bars(document.getElementById("chart-autores"),countBy("Autor do comentário").slice(0,8));
-    graficoLinha(document.getElementById("chart-evolucao"),mesesAno.map(m=>{
-      const cs=com.filter(c=>(c["Data/hora do comentário (exata)"]||"").slice(3,10)===m);
-      const resp=cs.filter(c=>c["Status"]==="Respondido").length;
-      const pct=cs.length?Math.round(100*resp/cs.length):0;
-      return [rotulo(m),pct,`${rotulo(m)}\nTaxa de resposta: ${pct}%\nRespondidos: ${resp} de ${cs.length}\nPendentes: ${cs.length-resp}`]}));
-    // Tempo de resposta exato + SLA de 10 minutos
-    const parseDH=s=>{const m=(s||"").match(/(\d{2})\/(\d{2})\/(\d{4}) (\d{2}):(\d{2}):(\d{2})/);return m?new Date(+m[3],+m[2]-1,+m[1],+m[4],+m[5],+m[6]):null};
-    const tempos=com.map(c=>{const a=parseDH(c["Data/hora do comentário (exata)"]),b=parseDH(c["Data/hora da resposta (exata)"]);return a&&b?(b-a)/60000:null}).filter(v=>v!=null).sort((x,y)=>x-y);
-    if(tempos.length){
-      const med=tempos[Math.floor(tempos.length/2)];
-      const media=tempos.reduce((s,v)=>s+v,0)/tempos.length;
-      const pct=lim=>Math.round(100*tempos.filter(v=>v<=lim).length/tempos.length);
-      const fmtT=m=>m<60?Math.round(m)+" min":m<1440?(m/60).toFixed(1).replace(".",",")+" h":(m/1440).toFixed(1).replace(".",",")+" d";
-      document.getElementById("k-tempo-medio").textContent=fmtT(media);
-      document.getElementById("k-tempo-mediana").textContent="mediana: "+fmtT(med);
-      document.getElementById("tempo-resumo").textContent=
-        `Média ${fmtT(media)} · mediana ${fmtT(med)} · ${pct(10)}% em até 10 min (meta) · ${pct(60)}% em até 1 h`;
-      bars(document.getElementById("chart-tempo"),[
-        ["Até 10 min",tempos.filter(v=>v<=10).length],
-        ["10 min a 1 h",tempos.filter(v=>v>10&&v<=60).length],
-        ["1 h a 24 h",tempos.filter(v=>v>60&&v<=1440).length],
-        ["Mais de 24 h",tempos.filter(v=>v>1440).length]]);
-    }
-    const porDia=Object.entries(com.reduce((a,c)=>{const d=(c["Data/hora do comentário (exata)"]||"").slice(0,10);if(d)a[d]=(a[d]||0)+1;return a},{}))
-      .sort((a,b)=>a[0].slice(6).localeCompare(b[0].slice(6))||a[0].slice(3,5).localeCompare(b[0].slice(3,5))||a[0].slice(0,2).localeCompare(b[0].slice(0,2)));
-    bars(document.getElementById("chart-dia"),porDia.slice(-14));
-    // Horário de chegada dos comentários (faixas de 3h)
-    const faixas=["00–03h","03–06h","06–09h","09–12h","12–15h","15–18h","18–21h","21–24h"];
-    const porHora=faixas.map((f,i)=>[f,com.filter(c=>{const h=+(c["Data/hora do comentário (exata)"]||"").slice(11,13);return h>=i*3&&h<i*3+3}).length]);
-    graficoColunas(document.getElementById("chart-hora"),porHora.map(([f,v])=>[f,v,`${f}\nComentários: ${v}`]));
-    // Alcance médio por tema (posts únicos com comentários)
-    const vistos=new Set(),alc={};
-    com.forEach(c=>{const k=c["URL do post"];if(vistos.has(k))return;vistos.add(k);
-      const t=c["Tema/formato"];alc[t]=alc[t]||[];alc[t].push(+c["Impressões do post"]||0)});
-    bars(document.getElementById("chart-alcance"),
-      Object.entries(alc).map(([t,v])=>[t,Math.round(v.reduce((s,x)=>s+x,0)/v.length)]).sort((a,b)=>b[1]-a[1]));
-    bars(document.getElementById("chart-quem"),countBy("Quem respondeu"));
-    // Série mensal jul–dez/2026
-    const meses=mesesAno;
-    const mesDe=c=>(c["Data/hora do comentário (exata)"]||"").slice(3,10);
-    graficoColunas(document.getElementById("chart-mes"),meses.map(m=>{const cs=com.filter(c=>mesDe(c)===m);
-      const resp=cs.filter(c=>c["Status"]==="Respondido").length;
-      return [rotulo(m),cs.length,`${rotulo(m)}\nComentários: ${cs.length}\nRespondidos: ${resp}\nPendentes: ${cs.length-resp}\nComentaristas: ${new Set(cs.map(c=>c["Autor do comentário"])).size}`]}));
-    const temposMes=m=>com.filter(c=>mesDe(c)===m).map(c=>{
-      const a=parseDH(c["Data/hora do comentário (exata)"]),b=parseDH(c["Data/hora da resposta (exata)"]);
-      return a&&b?(b-a)/60000:null}).filter(v=>v!=null).sort((x,y)=>x-y);
-    const fmtH=m=>Math.round(m/60*10)/10;
-    graficoColunas(document.getElementById("chart-tempo-mes"),meses.map(m=>{const t=temposMes(m);
-      const media=t.length?t.reduce((s,v)=>s+v,0)/t.length:0,med=t.length?t[Math.floor(t.length/2)]:0;
-      const f=v=>v<60?Math.round(v)+" min":(v/60).toFixed(1).replace(".",",")+" h";
-      return [rotulo(m),t.length?fmtH(media):0,`${rotulo(m)}\nTempo médio: ${t.length?f(media):"sem dados"}\nMediana: ${t.length?f(med):"sem dados"}\nRespostas: ${t.length}`]}));
-    const det=meses.map(m=>{const t=temposMes(m);if(!t.length)return null;
-      const med=t[Math.floor(t.length/2)];
-      return `${m}: média ${(t.reduce((s,v)=>s+v,0)/t.length/60).toFixed(1).replace(".",",")} h, mediana ${med<60?Math.round(med)+" min":(med/60).toFixed(1).replace(".",",")+" h"}`}).filter(Boolean);
-    if(det.length)document.getElementById("tempo-mes-resumo").textContent=det.join(" · ");
-    graficoLinha(document.getElementById("chart-sla-mes"),meses.map(m=>{const t=temposMes(m);
-      const dentro=t.filter(v=>v<=10).length,pct=t.length?Math.round(100*dentro/t.length):0;
-      return [rotulo(m),pct,`${rotulo(m)}\nMeta de 10 min: ${pct}%\nDentro da meta: ${dentro} de ${t.length} respostas`]}));
     document.getElementById("logs").innerHTML=logs.slice(-6).reverse()
       .map(l=>`<div class="bar-row"><span>${esc(fmtDataHora(l.data_hora))}</span><b>${esc(l.status)}</b><small>${esc(l.detalhe)}</small></div>`).join("")||"<p class='muted'>Sem logs ainda.</p>";
     if(logs.length)document.getElementById("atualizado").textContent="Última atualização: "+fmtDataHora(logs[logs.length-1].data_hora)+" (horário de Brasília)";
