@@ -43,6 +43,8 @@ function render(){
     <td><a href="${esc(c["URL do post"])}" target="_blank" rel="noopener">${esc(c["Post (título/primeira linha)"])}</a><br><small>${fmt(c["Impressões do post"])} impressões</small></td>
     <td>${esc(c["Tema/formato"])}</td><td>${esc(c["Texto do comentário"])}</td>
     <td><span class="badge ${c["Status"]==="Respondido"?"ok":"pend"}">${esc(c["Status"])}</span>${status==="Pendente"&&c["Status"]==="Pendente"?`<br><button type="button" class="btn-responder" data-responder="${comentarios.indexOf(c)}">Responder</button>`:""}</td>
+    <td style="white-space:nowrap">${esc(c["Data/hora da resposta (aprox.)"]||"—")}</td>
+    <td style="white-space:nowrap"><b>${esc(c["Tempo de resposta"]||"—")}</b></td>
     <td>${esc(c["Texto da resposta"])}</td></tr>`).join("");
 }
 async function carregar(){
