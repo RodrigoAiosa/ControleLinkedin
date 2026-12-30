@@ -38,6 +38,7 @@ function render(){
   document.getElementById("contador-resultados").textContent=
     rows.length===comentarios.length?`${fmt(rows.length)} comentários`:`${fmt(rows.length)} de ${fmt(comentarios.length)} comentários`;
   document.querySelector("#tabela tbody").innerHTML=rows.map(c=>`<tr>
+    <td style="white-space:nowrap"><b>${esc(c["Data do post (aprox.)"])}</b><br><small>comentário há ${esc(c["Data do comentário (exibida)"])}</small></td>
     <td><b>${esc(c["Autor do comentário"])}</b><br><small>${esc(c["Cargo/empresa do autor"])}</small></td>
     <td><a href="${esc(c["URL do post"])}" target="_blank" rel="noopener">${esc(c["Post (título/primeira linha)"])}</a><br><small>${fmt(c["Impressões do post"])} impressões</small></td>
     <td>${esc(c["Tema/formato"])}</td><td>${esc(c["Texto do comentário"])}</td>
