@@ -135,3 +135,4 @@ data_hora,resultado,detalhe
 2026-12-31T10:02:33-03:00,completa,nenhum comentario novo sem resposta
 2026-12-31T10:10:13-03:00,completa,nenhum comentario novo sem resposta
 2026-12-31T10:18:03-03:00,completa,nenhum comentario novo sem resposta
+2026-12-31T10:40:26-03:00,pausado_login,sessao caiu apos notificacoes as 10:27 sem comentario novo desde 10:18; login salvo bloqueado por LinkedIn aberto em outra janela (site_in_use); atividade recente nao conferida
