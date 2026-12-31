@@ -145,3 +145,4 @@ data_hora,resultado,detalhe
 2026-12-31T11:30:42-03:00,completa,nenhum comentario novo sem resposta desde 11:22; notificacoes e atividade recente conferidas ate 11:30
 2026-12-31T11:38:03-03:00,completa,nenhum comentario novo sem resposta desde 11:30; notificacoes e atividade recente conferidas ate 11:37
 2026-12-31T11:59:36-03:00,completa,1 comentario novo de Rodolfo Sabino respondido por volta das 11:46; notificacoes e atividade recente conferidas ate 11:46
+2026-12-31T12:35:39-03:00,pausado_login,notificacoes conferidas ate 12:09 sem comentario novo desde 11:46; sessao caiu na atividade recente e login salvo bloqueado por LinkedIn aberto em outra janela ate 12:35; atividade recente nao conferida
