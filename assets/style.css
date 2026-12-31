@@ -228,3 +228,6 @@ img{max-width:100%}
   .modal-acoes{flex-direction:column}
   .modal-acoes>*{width:100%;justify-content:center;text-align:center}
 }
+/* Títulos das colunas fixos durante a rolagem da tabela */
+.tablewrap{max-height:70vh;overflow-y:auto}
+#tabela thead th{position:sticky;top:0;z-index:5;background:#0b3d91;color:#fff;box-shadow:0 2px 0 #082c6a}
