@@ -58,6 +58,7 @@ function graficoRosca(el,dados){
    `<ul class="legenda">${dados.map((d,i)=>`<li><i style="background:${CORES[i%CORES.length]}"></i>${esc(d[0])} <b>${fmt(d[1])}</b></li>`).join("")}</ul></div>`;
 }
 let comentarios=[];
+function mesRef(c){const e=(c["Data/hora do comentário (exata)"]||"").slice(3,10);if(e)return e;const m=c["Mês referência"]||"";return m.length===7?m.slice(5,7)+"/"+m.slice(0,4):""}
 function render(){
   const busca=document.getElementById("f-busca").value.toLowerCase();
   const status=document.getElementById("f-status").value;
@@ -66,8 +67,8 @@ function render(){
   const ano=document.getElementById("f-ano").value;
   const rows=comentarios.filter(c=>
     (!status||c["Status"]===status)&&(!tema||c["Tema/formato"]===tema)&&
-    (!mes||(c["Data/hora do comentário (exata)"]||"").slice(3,5)===mes)&&
-    (!ano||(c["Data/hora do comentário (exata)"]||"").slice(6,10)===ano)&&
+    (!mes||mesRef(c).slice(0,2)===mes)&&
+    (!ano||mesRef(c).slice(3,7)===ano)&&
     (!busca||JSON.stringify(c).toLowerCase().includes(busca)));
   // Doherty: feedback imediato do filtro
   atualizarIndicadores(rows);
@@ -105,13 +106,15 @@ document.getElementById("k-autores").textContent=fmt(new Set(com.map(c=>c["Autor
 const postsUnicos={};com.forEach(c=>postsUnicos[c["URL do post"]]=+c["Impressões do post"]||0);
 document.getElementById("k-impressoes").textContent=fmt(Object.values(postsUnicos).reduce((s,v)=>s+v,0));
 const NOMES=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
-const mesesAno=NOMES.map((_,i)=>String(i+1).padStart(2,"0")+"/2026");
-const rotulo=m=>NOMES[+m.slice(0,2)-1]+"/2026";
+const todosMeses=[...new Set(comentarios.map(mesRef).filter(Boolean))].sort((a,b)=>a.slice(3).localeCompare(b.slice(3))||a.slice(0,2).localeCompare(b.slice(0,2)));
+const mesesAno=[];if(todosMeses.length){let[a,b]=[todosMeses[0],todosMeses[todosMeses.length-1]];let y=+a.slice(3),m=+a.slice(0,2);while(y<+b.slice(3)||(y===+b.slice(3)&&m<=+b.slice(0,2))){mesesAno.push(String(m).padStart(2,"0")+"/"+y);m++;if(m>12){m=1;y++}}}
+const rotulo=m=>NOMES[+m.slice(0,2)-1]+"/"+m.slice(5,7);
+if(mesesAno.length)document.querySelectorAll(".periodo").forEach(el=>el.textContent=rotulo(mesesAno[0])+" a "+rotulo(mesesAno[mesesAno.length-1]));
 const countBy=key=>Object.entries(com.reduce((a,c)=>(a[c[key]]=(a[c[key]]||0)+1,a),{})).sort((a,b)=>b[1]-a[1]);
 graficoRosca(document.getElementById("chart-tema"),countBy("Tema/formato").slice(0,8));
 bars(document.getElementById("chart-autores"),countBy("Autor do comentário").slice(0,8));
 graficoLinha(document.getElementById("chart-evolucao"),mesesAno.map(m=>{
-  const cs=com.filter(c=>(c["Data/hora do comentário (exata)"]||"").slice(3,10)===m);
+  const cs=com.filter(c=>mesRef(c)===m);
   const resp=cs.filter(c=>c["Status"]==="Respondido").length;
   const pct=cs.length?Math.round(100*resp/cs.length):0;
   return [rotulo(m),pct,`${rotulo(m)}\nTaxa de resposta: ${pct}%\nRespondidos: ${resp} de ${cs.length}\nPendentes: ${cs.length-resp}`]}));
@@ -151,9 +154,9 @@ com.forEach(c=>{const k=c["URL do post"];if(vistos.has(k))return;vistos.add(k);
 bars(document.getElementById("chart-alcance"),
   Object.entries(alc).map(([t,v])=>[t,Math.round(v.reduce((s,x)=>s+x,0)/v.length)]).sort((a,b)=>b[1]-a[1]));
 bars(document.getElementById("chart-quem"),countBy("Quem respondeu"));
-// Série mensal jul–dez/2026
+// Série mensal dinâmica, do primeiro ao último mês com dados
 const meses=mesesAno;
-const mesDe=c=>(c["Data/hora do comentário (exata)"]||"").slice(3,10);
+const mesDe=mesRef;
 graficoColunas(document.getElementById("chart-mes"),meses.map(m=>{const cs=com.filter(c=>mesDe(c)===m);
   const resp=cs.filter(c=>c["Status"]==="Respondido").length;
   return [rotulo(m),cs.length,`${rotulo(m)}\nComentários: ${cs.length}\nRespondidos: ${resp}\nPendentes: ${cs.length-resp}\nComentaristas: ${new Set(cs.map(c=>c["Autor do comentário"])).size}`]}));

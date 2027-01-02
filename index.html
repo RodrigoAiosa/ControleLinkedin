@@ -39,7 +39,7 @@
     <select id="f-tema" aria-label="Filtrar por tema"><option value="">Todos os temas</option></select>
   </div>
   <div class="sb-grp"><h4>Ano</h4>
-    <select id="f-ano" aria-label="Filtrar por ano"><option value="">Todos os anos</option><option value="2026" selected>2026</option><option value="2027">2027</option></select>
+    <select id="f-ano" aria-label="Filtrar por ano"><option value="">Todos os anos</option><option value="2026">2026</option><option value="2027">2027</option></select>
   </div>
   <div class="sb-grp"><h4>Mês</h4>
     <select id="f-mes" aria-label="Filtrar por mês"><option value="">Todos os meses</option>
@@ -51,7 +51,7 @@
   <p class="sb-nota">Clique em uma linha da tabela para ver todos os detalhes do comentário.</p>
 </aside>
 <div class="conteudo">
-<div class="topbar"><button type="button" class="tgl" id="btn-menu" aria-expanded="true" aria-label="Recolher menu de filtros">☰ Filtros</button><div><h2 class="tb-titulo">Telemetria de comentários</h2><p class="tb-sub">Ago a dez/2026 · meta de resposta em até 10 minutos</p></div></div>
+<div class="topbar"><button type="button" class="tgl" id="btn-menu" aria-expanded="true" aria-label="Recolher menu de filtros">☰ Filtros</button><div><h2 class="tb-titulo">Telemetria de comentários</h2><p class="tb-sub"><span class="periodo">período</span> · meta de resposta em até 10 minutos</p></div></div>
 <!-- INDICADORES
      Miller: 6 KPIs agrupados em 2 blocos (resultado x alcance), nunca uma fila solta.
      Von Restorff: "Pendentes" é o único card com cor de alerta — o item que exige ação se destaca.
@@ -67,7 +67,7 @@
   </div>
   <h2 class="bloco-titulo">Volume e alcance</h2>
   <div class="kpis">
-    <div class="card"><span id="k-comentarios">–</span><label>Comentários</label><small>de terceiros, ago–dez/2026</small></div>
+    <div class="card"><span id="k-comentarios">–</span><label>Comentários</label><small>de terceiros, <span class="periodo">período</span></small></div>
     <div class="card"><span id="k-autores">–</span><label>Comentaristas únicos</label><small>pessoas distintas</small></div>
     <div class="card"><span id="k-impressoes">–</span><label>Impressões dos posts</label><small>posts com comentários</small></div>
   </div>
@@ -79,13 +79,13 @@
 <section class="grid" aria-label="Gráficos">
   <div class="panel"><h2>Comentários por tema</h2><p class="leitura">Onde a conversa acontece.</p><div id="chart-tema"></div></div>
   <div class="panel"><h2>Top comentaristas</h2><p class="leitura">Quem mais interage com você.</p><div id="chart-autores"></div></div>
-  <div class="panel"><h2>Taxa de resposta por mês</h2><p class="leitura">% de comentários respondidos, ago a dez/2026.</p><div id="chart-evolucao"></div></div>
+  <div class="panel"><h2>Taxa de resposta por mês</h2><p class="leitura">% de comentários respondidos, <span class="periodo">período</span>.</p><div id="chart-evolucao"></div></div>
   <div class="panel"><h2>Tempo de resposta</h2><p class="leitura" id="tempo-resumo">Meta: responder em até 10 minutos.</p><div id="chart-tempo"></div></div>
   <div class="panel"><h2>Comentários por dia</h2><p class="leitura">Pela data exata do comentário.</p><div id="chart-dia"></div></div>
   <div class="panel"><h2>Horário dos comentários</h2><p class="leitura">Quando a conversa chega. É onde a meta de 10 min é crítica.</p><div id="chart-hora"></div></div>
   <div class="panel"><h2>Alcance por tema</h2><p class="leitura">Impressões médias dos posts que geraram comentários.</p><div id="chart-alcance"></div></div>
   <div class="panel"><h2>Quem respondeu</h2><p class="leitura">Respostas suas e do Muse em seu nome.</p><div id="chart-quem"></div></div>
-  <div class="panel"><h2>Comentários por mês</h2><p class="leitura">Ago a dez/2026, pela data exata.</p><div id="chart-mes"></div></div>
+  <div class="panel"><h2>Comentários por mês</h2><p class="leitura"><span class="periodo">período</span>, pelo mês do comentário.</p><div id="chart-mes"></div></div>
   <div class="panel"><h2>Tempo médio de resposta por mês</h2><p class="leitura" id="tempo-mes-resumo">Média e mediana mensais.</p><div id="chart-tempo-mes"></div></div>
   <div class="panel"><h2>Meta de 10 min por mês</h2><p class="leitura">% respondidos em até 10 minutos.</p><div id="chart-sla-mes"></div></div>
   <div class="panel"><h2>Últimas atualizações</h2><p class="leitura">Registro de cada coleta e consolidação.</p><div id="logs"></div></div>
